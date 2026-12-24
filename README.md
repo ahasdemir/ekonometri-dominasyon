@@ -31,12 +31,12 @@ Ardından tarayıcıda `http://127.0.0.1:4173` adresini açın. Doğrudan `index
 | **07** | Hipotez Testleri (II): Kısıtlı–Kısıtlanmamış ve Bütünsel $F$-Testi | Canlı $F$-Testi Laboratuvarı (Model 1 vs 2, Final S1) |
 | **08** | Kukla Değişkenler, Referans Grup ve Kukla Tuzağı | Kukla Değişken, Referans Grup ve Tuzak Simülatörü |
 | **09** | Dışlanmış Değişken Sapması (OVB) | Canlı OVB Saçılım & Eğim Sapması Simülatörü |
-| **10** | Sınav Atölyesi: Karar Ağacı ve 2020–21 Vize–Final | Sınav Sınama Karar Ağacı ($t$ mi, $F$ mi?) |
+| **10** | Sınav Atölyesi: Karar Ağacı ve 2020–21 / 2021–22 Vize–Final | Sınav Sınama Karar Ağacı ($t$ mi, $F$ mi?) |
 
 ## Öne Çıkan Özellikler
 
 - **Çevrimdışı Matematik (`KaTeX`)**: Tüm LaTeX ifadeleri tarayıcıda anında ve hatasız işlenir.
-- **Sözel Sezgi Kutuları ve 22 Adım Adım İspat / Çözüm**: Model 1–2–3 SEKK türetimleri, $\sum\hat{u}_i=0$ (FOC + indirgemeli), çoklu normal denklemler, $\text{Var}(X)=E(X^2)-\mu_X^2$ ve $\text{Var}(aX)=a^2\text{Var}(X)$, eşanlılık içselliği, 4 sapmasızlık ispatı, $\text{Var}(\hat{\beta}_2)$, $TKT=AKT+KKT$, 4 fonksiyon kalıbı eğim/esneklik türetimleri, $\text{se}(\hat{\beta}_2\pm\hat{\beta}_3)$, $KKT\to R^2$ $F$-testi geçişi, kukla parametre ilişkisi & tuzağı ve OVB ispatlarının tamamı adım adım yer alır.
+- **Sözel Sezgi Kutuları ve 30 Adım Adım İspat / Çıkmış Sınav Çözümü**: Model 1–2–3 SEKK türetimleri, $\sum\hat{u}_i=0$ (FOC + indirgemeli), çoklu normal denklemler, $\text{Var}(X)=E(X^2)-\mu_X^2$ ve $\text{Var}(aX)=a^2\text{Var}(X)$, eşanlılık içselliği, 4 sapmasızlık ispatı, $\text{Var}(\hat{\beta}_2)$, $TKT=AKT+KKT$, 4 fonksiyon kalıbı eğim/esneklik türetimleri, $\text{se}(\hat{\beta}_2\pm\hat{\beta}_3)$, $KKT\to R^2$ $F$-testi geçişi, kukla parametre ilişkisi & tuzağı, OVB ispatları ve 2020–21 Vize, 2021–22 Vize ile 2020–21 Final sınavlarının tüm sorularının tam puanlık çözümleri adım adım yer alır.
 - **Sık Yapılan Hatalar ve Notasyon Uyarıları**: Sınavlarda en çok puan kaybettiren noktalar ($n-k$ vs $n-k-1$, `se` vs `sd`, $H_1: H_0 \text{ doğru değil}$, $+2\text{Cov}$ vs $-2\text{Cov}$, kukla tuzağı ve OVB koşulları) her bölümde doğrudan vurgulanır.
 - **Parametrik Sayısal Alıştırmalar**: Türkçe virgül/nokta toleranslı kontrol, adım adım çözüm ve **"Yeni sayılarla dene"** ile sınırsız yeni soru üretimi.
 - **Kavram Baloncukları, Sözlük ve Yazdırılabilir Formül Haritası**: Metin içi tıklanabilir tanımlar, 38 terimlik Sözlük + 25 notasyon tablosu (`#sozluk`) ve tek sayfalık yazdırılabilir Formül & Sınama Haritası (`#formul`).
