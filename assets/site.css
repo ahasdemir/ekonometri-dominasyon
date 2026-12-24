@@ -721,6 +721,13 @@ nav.sayfa-ici a:hover { color: var(--baglanti); text-decoration: underline; text
 }
 .kutu-cozum .kutu-baslik { color: var(--yesil); }
 
+.kutu-sezgi {
+  background: var(--yuzey);
+  border: 1px solid var(--cizgi);
+  border-left: 4px solid var(--baglanti);
+}
+.kutu-sezgi .kutu-baslik { color: var(--baglanti); }
+
 .beceri-kutu {
   background: var(--yuzey);
   border: 1px solid var(--cizgi);

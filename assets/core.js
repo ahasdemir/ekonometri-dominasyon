@@ -513,6 +513,9 @@
       if (adim.turetim) {
         sec.appendChild(turetimKur(adim.turetim));
       }
+      if (adim.turetimler && adim.turetimler.length) {
+        adim.turetimler.forEach(function (t) { sec.appendChild(turetimKur(t)); });
+      }
       if (adim.kutular) {
         adim.kutular.forEach(function (k) { sec.appendChild(kutuKur(k)); });
       }
@@ -746,7 +749,9 @@
         metin: katla(b.baslik + ' ' + b.kisaAd + ' ' + b.soru + ' ' + (b.etiketler || []).join(' '))
       });
       (b.adimlar || []).forEach(function (a, i) {
-        var duz = kisaMetin(a.icerik) + ' ' + (a.turetim ? a.turetim.baslik : '');
+        var turBas = (a.turetim ? a.turetim.baslik : '') + ' ' + (a.turetimler ? a.turetimler.map(function (t) { return t.baslik; }).join(' ') : '');
+        var kutMet = a.kutular ? a.kutular.map(function (k) { return k.baslik + ' ' + kisaMetin(k.metin); }).join(' ') : '';
+        var duz = kisaMetin(a.icerik) + ' ' + turBas + ' ' + kutMet;
         d.push({
           ad: a.baslik,
           yer: 'Bölüm ' + kod + ' · Adım ' + (i + 1),

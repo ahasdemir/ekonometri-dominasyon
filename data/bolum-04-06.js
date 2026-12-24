@@ -10,58 +10,82 @@
     no: 4,
     baslik: 'Varyans, Etkinlik, Serbestlik Derecesi ve Belirlilik Katsayısı ($R^2$)',
     kisaAd: 'Varyans, Etkinlik ve R²',
-    soru: 'İki tahmin edici de sapmasızsa hangisini seçmeliyiz ve modele alakasız bir değişken eklemek $R^2$\'yi neden her zaman artırır?',
-    etiketler: ['Var(β̂₂)', 'Serbestlik Derecesi', 'TKT = AKT + KKT', 'Düzeltilmiş R̄²', 'Simülasyon'],
+    soru: 'İki tahmin edici de sapmasızsa hangisini seçmeliyiz ve modele alakasız bir değişken eklemek $R^2$’yi neden her zaman artırır?',
+    etiketler: ['Var(β̂₂) İspatı', 'Serbestlik Derecesi', 'TKT = AKT + KKT', 'Düzeltilmiş R̄²', 'Simülasyon'],
     beceriler: [
-      'sapmasız tahminciler arasında varyansı en küçük olanın neden en etkin olduğunu açıklamak',
-      '$\\text{Var}(\\hat{\\beta}_2) = \\frac{\\sigma^2}{\\sum(X_i-\\bar{X})^2}$ formülünü türetmek ve varyansı küçülten 3 etkeni yorumlamak',
+      'sapmasız tahminciler arasında varyansı en küçük olanın neden en etkin olduğunu sözel ve grafiksel olarak açıklamak',
+      '$\\text{Var}(\\hat{\\beta}_2) = \\frac{\\sigma^2}{\\sum(X_i-\\bar{X})^2}$ formülünü adım adım türetmek ve varyansı küçülten 3 etkeni yorumlamak',
       '$\\hat{\\sigma}^2 = \\frac{\\sum \\hat{u}_i^2}{n-k}$ ile serbestlik derecesindeki ($n-k$ vs. $n-k-1$) gösterim farkını ayırt etmek',
-      '$TKT = AKT + KKT$ ayrışımını ispatlamak, $R^2$ ve düzeltilmiş $\\bar{R}^2$ hesaplayıp yorumlamak'
+      '$TKT = AKT + KKT$ ayrışımını ispatlamak, 5 gözlemli defter örneği üzerinden $R^2$ ve düzeltilmiş $\\bar{R}^2$ hesaplayıp yorumlamak'
     ],
     sikHata: {
       baslik: '“Yüksek $R^2$ her zaman iyi modeldir” veya “$n$ artınca $\\text{Var}(\\hat{\\beta}_2)$ artar” yanılgısı',
-      metin: '<p>İki yaygın sınav tuzağı: (1) Gözlem sayısı $n$ ve $X$\'teki değişkenlik $\\sum(X_i - \\bar{X})^2$ arttıkça $\\text{Var}(\\hat{\\beta}_2)$ <strong>yükselmez, azalır</strong> (2020–21 Vize Q4b!). (2) Ekonometride amaç $R^2$ maksimizasyonu değildir; modele tamamen ilgisiz bir değişken eklense bile $KKT$ düşeceğinden $R^2$ şişer. Bu yüzden düzeltilmiş $\\bar{R}^2$ kullanılır.</p>'
+      metin: '<p>İki yaygın sınav tuzağı: (1) Gözlem sayısı $n$ ve $X$’teki değişkenlik $\\sum(X_i - \\bar{X})^2$ arttıkça $\\text{Var}(\\hat{\\beta}_2)$ <strong>yükselmez, azalır</strong> (2020–21 Vize Q4b!). (2) Ekonometride amaç $R^2$ maksimizasyonu değildir; modele tamamen ilgisiz bir değişken eklense bile $KKT$ düşeceğinden $R^2$ şişer. Ayrıca <strong>yüksek $R^2$ nedensellik göstermez</strong> ve bağımlı değişkeni farklı olan modellerin (örn. $Y$ ile $\\ln Y$) $R^2$ değerleri asla karşılaştırılmaz.</p>'
     },
     adimlar: [
       {
-        baslik: 'Etkinlik, $\\hat{\\beta}_2$\'nin varyansı ve $\\hat{\\sigma}^2$ tahmini',
+        baslik: 'Etkinlik, $\\hat{\\beta}_2$’nin varyansı ve $\\hat{\\sigma}^2$ tahmini',
         icerik:
-          '<p>Üç tahmincimiz ($\\hat{\\beta}_{1A}, \\hat{\\beta}_{1B}, \\hat{\\beta}_{1C}$) aynı parametrenin sapmasız tahmincileri olsun ($E(\\hat{\\beta}_{1A}) = E(\\hat{\\beta}_{1B}) = E(\\hat{\\beta}_{1C}) = \\beta_1$). Merkezleri aynı olduğundan fark yalnızca yayılımdadır: varyansı en küçük olan tahminci <strong><span class="k-ref" data-k="etkinlik">en etkin</span></strong> tahmincidir. (Gerçek hayat sezgi örneği: $\\text{Var}(\\text{Ücret}_{\\text{kamu}}) < \\text{Var}(\\text{Ücret}_{\\text{özel}})$ ise kamu ücreti daha öngörülebilirdir.)</p>' +
+          '<p>Bir okçunun hedef tahtasına yaptığı atışları düşünelim. <strong>Sapmasızlık</strong>, atışların ortalamasının tam on ikide toplanmasıdır. Ancak iki okçunun ikisi de ortalamada tam merkezi vuruyorsa hangisi daha iyidir? Elbette atışları merkezin hemen etrafında dar bir alanda toplanan — yani <strong>varyansı en küçük olan</strong> okçu! Ekonometride de üç ayrı sapmasız tahminci düşünelim: $E(\\hat{\\beta}_1^*) = E(\\hat{\\beta}_1^{**}) = E(\\hat{\\beta}_1^{***}) = \\beta_1$. Eğer $\\text{Var}(\\hat{\\beta}_1^*) < \\text{Var}(\\hat{\\beta}_1^{**}) < \\text{Var}(\\hat{\\beta}_1^{***})$ ise $\\hat{\\beta}_1^*$ <strong><span class="k-ref" data-k="etkinlik">en etkin</span></strong> tahmincidir.</p>' +
+          '<p>Gerçek hayattan ders notlarındaki sezgi örneği: $\\text{Var}(\\text{Ücret}_{\\text{kamu}}) < \\text{Var}(\\text{Ücret}_{\\text{özel}})$ ise kamu sektörü ücreti özel sektöre kıyasla <em>daha öngörülebilir</em> (daha dar dalgalanan) bir dağılıma sahiptir; benzer şekilde varyansı küçük olan tahminci her yeni örneklemde gerçek parametreye daha yakın sonuç üretir.</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Eğim Tahmincisinin Varyansı ve Hata Varyansı Tahmini</span>$$\\text{Var}(\\hat{\\beta}_2) = \\frac{\\sigma^2}{\\sum_{i=1}^n (X_i - \\bar{X})^2}, \\qquad \\hat{\\sigma}^2 = \\frac{\\sum_{i=1}^n \\hat{u}_i^2}{n - k}, \\qquad \\widehat{\\text{Var}}(\\hat{\\beta}_2) = \\frac{\\hat{\\sigma}^2}{\\sum_{i=1}^n (X_i - \\bar{X})^2}$$</div>' +
-          '<p>Formüle baktığımızda $\\text{Var}(\\hat{\\beta}_2)$\'nin (dolayısıyla tahmin belirsizliğinin) <strong>küçülmesini</strong> sağlayan üç temel mekanizma görürüz:</p>' +
-          '<ol><li><strong>Hata varyansı ($\\sigma^2$) küçülürse</strong> (modele önemli açıklayıcı değişkenler eklendikçe açıklanamayan gürültü azalır).</li><li><strong>$X$\'in ortalamadan yayılımı $\\sum(X_i - \\bar{X})^2$ artarsa</strong> (payda büyür, eğim daha keskin tespit edilir).</li><li><strong>Gözlem sayısı ($n$) artarsa</strong> (daha çok pozitif $(X_i - \\bar{X})^2$ terimi toplandığı için payda büyür, varyans küçülür).</li></ol>',
+          '<p><strong>Formülü sözel okumak:</strong> $\\text{Var}(\\hat{\\beta}_2)$’nin (dolayısıyla tahmin belirsizliğinin) küçülmesi için üç mekanizma çalışır:</p>' +
+          '<ol>' +
+            '<li><strong>Hata varyansı ($\\sigma^2$) küçülürse:</strong> Gözlemler regresyon doğrusuna daha sıkı yapışır; açıklanamayan gürültü azaldığı için eğimi daha keskin ölçeriz.</li>' +
+            '<li><strong>$X$’in yayılımı $\\sum(X_i - \\bar{X})^2$ artarsa:</strong> Payda büyür. Düşünün: yalnızca 11 ve 12 yıl eğitim almış kişilere bakarak eğitimin etkisini görmek zordur; ama 5 yıldan 20 yıla kadar geniş eğitim aralığı varsa doğrunun eğimi çok daha net ortaya çıkar.</li>' +
+            '<li><strong>Gözlem sayısı ($n$) artarsa:</strong> Paydadaki toplama her yeni gözlemde pozitif bir $(X_i - \\bar{X})^2$ terimi eklendiği için payda büyür, $\\text{Var}(\\hat{\\beta}_2)$ küçülür ve tahmin hassaslaşır.</li>' +
+          '</ol>',
         turetim: {
-          baslik: 'Adım adım türetim: $\\text{Var}(\\hat{\\beta}_2) = \\frac{\\sigma^2}{\\sum(X_i - \\bar{X})^2}$',
+          baslik: 'Adım adım türetim (Notlar §14): $\\text{Var}(\\hat{\\beta}_2) = \\frac{\\sigma^2}{\\sum(X_i - \\bar{X})^2}$',
           adimlar: [
-            { islem: '$$\\hat{\\beta}_2 = \\beta_2 + \\frac{\\sum (X_i - \\bar{X}) u_i}{\\sum (X_i - \\bar{X})^2} = \\beta_2 + \\sum_{i=1}^n w_i u_i$$', gerekce: 'Bölüm 03\'teki sapmasızlık açılımından doğrudan alınır; $w_i = (X_i - \\bar{X}) / \\sum(X_i - \\bar{X})^2$.' },
-            { islem: '$$\\text{Var}(\\hat{\\beta}_2 \\mid X) = \\text{Var}(\\beta_2) + \\text{Var}\\!\\left(\\sum_{i=1}^n w_i u_i \\;\\Big|\\; X\\right) = 0 + \\sum_{i=1}^n w_i^2 \\text{Var}(u_i \\mid X)$$', gerekce: '$\\beta_2$ sabit olduğu için $\\text{Var}(\\beta_2)=0$; Varsayım 6 (otokorelasyon yok) sayesinde çapraz kovaryans terimleri sıfırlanır.' },
-            { islem: '$$= \\sigma^2 \\sum_{i=1}^n w_i^2 = \\sigma^2 \\frac{\\sum (X_i - \\bar{X})^2}{\\left[\\sum (X_i - \\bar{X})^2\\right]^2}$$', gerekce: 'Varsayım 5 (sabit varyans: $\\text{Var}(u_i \\mid X) = \\sigma^2$) ile $\\sigma^2$ toplamın dışına alınır.' }
+            { islem: '$$\\hat{\\beta}_2 = \\frac{\\sum (X_i - \\bar{X}) Y_i}{\\sum (X_i - \\bar{X})^2} = \\beta_2 + \\frac{\\sum (X_i - \\bar{X}) u_i}{\\sum (X_i - \\bar{X})^2} = \\beta_2 + \\sum_{i=1}^n w_i u_i$$', gerekce: 'Bölüm 03’teki sapmasızlık açılımından alınır; burada $w_i = (X_i - \\bar{X}) / \\sum(X_i - \\bar{X})^2$ olup $X$’e koşullandığında sabit bir ağırlıktır.' },
+            { islem: '$$\\text{Var}(\\hat{\\beta}_2 \\mid X) = \\text{Var}(\\beta_2) + \\text{Var}\\!\\left(\\sum_{i=1}^n w_i u_i \\;\\Big|\\; X\\right) = 0 + \\sum_{i=1}^n w_i^2 \\text{Var}(u_i \\mid X)$$', gerekce: '$\\beta_2$ anakütle sabiti olduğundan $\\text{Var}(\\beta_2)=0$; Bölüm 02’deki $\\text{Var}(aX)=a^2\\text{Var}(X)$ kuralıyla $w_i$ dışarı $w_i^2$ olarak çıkar; Varsayım 6 (otokorelasyon yok) sayesinde çapraz kovaryanslar sıfırlanır.' },
+            { islem: '$$= \\sigma^2 \\sum_{i=1}^n w_i^2 = \\sigma^2 \\frac{\\sum (X_i - \\bar{X})^2}{\\left[\\sum (X_i - \\bar{X})^2\\right]^2}$$', gerekce: 'Varsayım 5 (sabit varyans: $\\text{Var}(u_i \\mid X) = \\sigma^2$) ile $\\sigma^2$ toplamın dışına alınır ve $w_i^2$ açık hâliyle yazılır.' }
           ],
-          sonuc: 'Sadeleştirme sonucunda $\\text{Var}(\\hat{\\beta}_2) = \\dfrac{\\sigma^2}{\\sum(X_i - \\bar{X})^2}$ ve standart hata $\\text{se}(\\hat{\\beta}_2) = \\sqrt{\\widehat{\\text{Var}}(\\hat{\\beta}_2)}$ elde edilir.'
+          sonuc: 'Sadeleştirme sonucunda $\\text{Var}(\\hat{\\beta}_2) = \\dfrac{\\sigma^2}{\\sum(X_i - \\bar{X})^2}$ elde edilir. Gerçek $\\sigma^2$ bilinmediğinden yerine sapmasız tahmini $\\hat{\\sigma}^2 = \\frac{\\sum \\hat{u}_i^2}{n-k}$ konur ve karekök alınarak <strong>standart hata</strong> $\\text{se}(\\hat{\\beta}_2) = \\sqrt{\\widehat{\\text{Var}}(\\hat{\\beta}_2)}$ hesaplanır.'
         },
         kutular: [
           {
+            tip: 'sezgi',
+            baslik: 'Sözel Sezgi — Neden $\\hat{\\sigma}^2$ Paydasında $n$ Değil de $n - k$ (Serbestlik Derecesi) Var?',
+            metin: '<p>Elimizde $n$ adet bağımsız bilgi parçası (gözlem) vardır. Ancak kalıntıları ($\\hat{u}_i$) hesaplayabilmek için önce bu veriden $k$ adet parametre ($\\hat{\\beta}_1, \\dots, \\hat{\\beta}_k$) tahmin etmek zorundayız. Her tahmin edilen parametre veriden 1 “serbestlik” harcar (örneğin basit regresyonda $\\sum \\hat{u}_i = 0$ ve $\\sum \\hat{u}_i X_i = 0$ iki kısıt koyar; son iki kalıntı diğerlerinden otomatik belirlenir). Geriye kalan bağımsız bilgi sayısı <strong>$sd = n - k$</strong>’dır. Paydaya $n$ yazsaydık $\\hat{\\sigma}^2$ gerçek $\\sigma^2$’yi sistematik olarak olduğundan küçük (sapmalı) tahmin ederdi.</p>'
+          },
+          {
             tip: 'duzeltme',
             baslik: 'Notlardaki Gösterim Uyarısı: $n - k$ mı, $n - k - 1$ mi?',
-            metin: '<p>İki farklı kitap/not geleneği aynı sayıyı farklı yazar: Gujarati gösteriminde model $Y_i = \\beta_1 + \\beta_2 X_{2i} + \\dots + \\beta_k X_{ki} + u_i$ şeklinde sabit terim dâhil toplam $k$ parametre içerir ve <span class="k-ref" data-k="serbestlik derecesi">serbestlik derecesi</span> <strong>$n - k$</strong> olur. Wooldridge gösteriminde sabit $\\beta_0$ ile başlayıp $k$ tane eğim değişkeni varsa toplam $k+1$ parametre vardır ve $sd = n - k - 1$ yazılır. <strong>Pratik kural:</strong> Her zaman “gözlem sayısı eksi modeldeki toplam $\\beta$ sayısı” deyin (basit regresyonda daima $n - 2$).</p>'
+            metin: '<p>İki farklı kitap/not geleneği aynı sayıyı farklı yazar: Gujarati gösteriminde model $Y_i = \\beta_1 + \\beta_2 X_{2i} + \\dots + \\beta_k X_{ki} + u_i$ şeklinde sabit terim dâhil toplam $k$ parametre içerir ve <span class="k-ref" data-k="serbestlik derecesi">serbestlik derecesi</span> <strong>$n - k$</strong> olur. Wooldridge gösteriminde sabit $\\beta_0$ ile başlayıp $k$ tane eğim değişkeni varsa toplam $k+1$ parametre vardır ve $sd = n - k - 1$ yazılır. <strong>Pratik kural:</strong> Harfe takılmayın; her zaman “gözlem sayısı eksi modeldeki toplam $\\beta$ sayısı” deyin (basit regresyonda daima $n - 2$).</p>'
           }
         ]
       },
       {
         baslik: 'Belirlilik katsayısı ($R^2$), $TKT = AKT + KKT$ ispatı ve düzeltilmiş $\\bar{R}^2$',
         icerik:
-          '<p><span class="k-ref" data-k="belirlilik katsayısı">Belirlilik katsayısı ($R^2$)</span>, bağımlı değişken $Y_i$\'deki toplam değişkenliğin ne kadarlık oranının modeldeki bağımsız değişkenler tarafından açıklandığını gösterir ($0 \\le R^2 \\le 1$). Örneğin $\\text{Tüketim}_i = \\beta_1 + \\beta_2 \\text{Gelir}_i + \\beta_3 \\text{Servet}_i + u_i$ modelinde $R^2 = 0{,}85$ bulunmuşsa, tüketim harcamalarındaki değişimin <strong>%85\'i</strong> gelir ve servet tarafından açıklanmaktadır.</p>' +
+          '<p>Bir modeli tahmin ettikten sonra sorduğumuz en doğal soru şudur: <em>“Kurduğumuz model bağımlı değişkendeki ($Y_i$) iniş çıkışların yüzde kaçını açıklayabiliyor?”</em> Bu soruyu <span class="k-ref" data-k="belirlilik katsayısı">belirlilik katsayısı ($R^2$)</span> yanıtlar ($0 \\le R^2 \\le 1$). Örneğin $\\text{Ücret}_i = \\beta_1 + \\beta_2 \\text{Eğitim}_i + \\beta_3 \\text{Yaş}_i + u_i$ modelinde $R^2 = 0{,}90$ ise çalışanlar arasındaki ücret farklarının <strong>%90’ı</strong> eğitim ve yaşla açıklanıyor, kalan <strong>%10’u</strong> ise hata teriminde (açıklanamayan kısımda) kalıyor demektir.</p>' +
+          '<p>Bunun matematiksel temeli çok zarif bir ayrışımdır: herhangi bir gözlemin ortalamadan toplam sapması $(Y_i - \\bar{Y})$, iki parçanın toplamıdır — <strong>modelin açıkladığı kısım</strong> $(\\hat{Y}_i - \\bar{Y})$ ve <strong>modelin açıklayamadığı kalıntı</strong> $\\hat{u}_i$. Karelerini alıp topladığımızda çapraz çarpım terimi normal denklemler sayesinde tam sıfırlanır:</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Kareler Toplamları Ayrışımı, $R^2$ ve Düzeltilmiş $\\bar{R}^2$</span>$$\\underbrace{\\sum (Y_i - \\bar{Y})^2}_{TKT} = \\underbrace{\\sum (\\hat{Y}_i - \\bar{Y})^2}_{AKT} + \\underbrace{\\sum \\hat{u}_i^2}_{KKT}$$ $$R^2 = \\frac{AKT}{TKT} = 1 - \\frac{KKT}{TKT}, \\qquad \\bar{R}^2 = 1 - \\frac{KKT / (n - k)}{TKT / (n - 1)} = 1 - (1 - R^2)\\frac{n - 1}{n - k}$$</div>' +
-          '<p>Modele yeni bir bağımsız değişken eklendiğinde $KKT$ hiçbir zaman artmaz (genelde azalır) ve $TKT$ sabit kalır; dolayısıyla $R^2$ <strong>daima artar veya sabit kalır</strong>. Bu şişmeyi düzeltmek için serbestlik derecesi kaybını cezalandıran <span class="k-ref" data-k="düzeltilmiş R2">düzeltilmiş $\\bar{R}^2$</span> kullanılır: yeni eklenen değişkenin $t$ istatistiği mutlak değerce $1$\'den küçükse $\\bar{R}^2$ düşer!</p>',
-        turetim: {
-          baslik: 'Adım adım ispat: $TKT = AKT + KKT$ ayrışımı',
-          adimlar: [
-            { islem: '$$Y_i = \\hat{Y}_i + \\hat{u}_i \\implies \\bar{Y} = \\bar{\\hat{Y}}$$', gerekce: 'Her iki tarafı toplayıp $n$\'e bölersek $\\sum \\hat{u}_i = 0$ olduğundan $\\bar{\\hat{Y}} = \\bar{Y}$ elde edilir.' },
-            { islem: '$$Y_i - \\bar{Y} = (\\hat{Y}_i - \\bar{Y}) + \\hat{u}_i$$', gerekce: 'Eşitliğin her iki yanından $\\bar{Y}$ çıkarılır: Toplam sapma = Açıklanan sapma + Açıklanamayan sapma.' },
-            { islem: '$$\\sum (Y_i - \\bar{Y})^2 = \\sum (\\hat{Y}_i - \\bar{Y})^2 + \\sum \\hat{u}_i^2 + 2 \\underbrace{\\sum (\\hat{Y}_i - \\bar{Y}) \\hat{u}_i}_{0}$$', gerekce: 'Karesi alınıp toplanır. Çapraz terim $\\sum \\hat{Y}_i \\hat{u}_i - \\bar{Y}\\sum \\hat{u}_i = 0$ (çünkü $\\sum \\hat{u}_i = 0$ ve $\\sum X_i \\hat{u}_i = 0$).' }
-          ],
-          sonuc: '$TKT = AKT + KKT$. Her iki tarafı $TKT$\'ye bölerek $1 = \\frac{AKT}{TKT} + \\frac{KKT}{TKT} \\implies R^2 = \\frac{AKT}{TKT} = 1 - \\frac{KKT}{TKT}$ bulunur.'
-        },
+          '<p><strong>$R^2$’nin tuzağı ve Düzeltilmiş $\\bar{R}^2$:</strong> Modele yeni bir bağımsız değişken (örneğin kişinin ayakkabı numarası!) eklediğinizde SEKK’in hareket alanı genişlediği için $KKT$ hiçbir zaman artmaz (genelde azalır); $TKT$ ise veriye bağlı sabit bir sayıdır. Dolayısıyla $R^2$ mekanik olarak <strong>daima yükselir veya sabit kalır</strong>. Bu yapay şişmeyi engellemek için her yeni değişkenin götürdüğü serbestlik derecesini cezalandıran <span class="k-ref" data-k="düzeltilmiş R2">düzeltilmiş $\\bar{R}^2$</span> kullanılır: eklenen değişken gerçekten yararlı değilse ($|t| < 1$), $\\bar{R}^2$ <strong>düşer</strong>!</p>',
+        turetimler: [
+          {
+            baslik: 'Adım adım ispat (Notlar §16): $TKT = AKT + KKT$ ayrışımı ve $R^2$’nin türetilmesi',
+            adimlar: [
+              { islem: '$$Y_i = \\hat{Y}_i + \\hat{u}_i \\implies \\frac{1}{n}\\sum Y_i = \\frac{1}{n}\\sum \\hat{Y}_i + \\frac{1}{n}\\underbrace{\\sum \\hat{u}_i}_{0} \\implies \\bar{Y} = \\bar{\\hat{Y}}$$', gerekce: 'Sabit terimli modelde $\\sum \\hat{u}_i = 0$ olduğu için tahminlerin ortalaması gerçek gözlemlerin ortalamasına eşittir.' },
+              { islem: '$$Y_i - \\bar{Y} = (\\hat{Y}_i - \\bar{Y}) + \\hat{u}_i$$', gerekce: 'Her iki taraftan $\\bar{Y}$ çıkarılır: Toplam sapma = Açıklanan sapma + Açıklanamayan sapma.' },
+              { islem: '$$\\sum (Y_i - \\bar{Y})^2 = \\sum (\\hat{Y}_i - \\bar{Y})^2 + \\sum \\hat{u}_i^2 + 2\\sum (\\hat{Y}_i - \\bar{Y}) \\hat{u}_i$$', gerekce: 'Her iki tarafın karesi alınıp tüm gözlemler üzerinden toplanır.' },
+              { islem: '$$\\sum (\\hat{Y}_i - \\bar{Y}) \\hat{u}_i = \\hat{\\beta}_1 \\underbrace{\\sum \\hat{u}_i}_{0} + \\hat{\\beta}_2 \\underbrace{\\sum X_i \\hat{u}_i}_{0} - \\bar{Y} \\underbrace{\\sum \\hat{u}_i}_{0} = 0$$', gerekce: '$\\hat{Y}_i = \\hat{\\beta}_1 + \\hat{\\beta}_2 X_i$ yerine konduğunda, normal denklemler ($\\sum \\hat{u}_i = 0$ ve $\\sum X_i \\hat{u}_i = 0$) gereği çapraz çarpım terimi tam olarak sıfırlanır!' }
+            ],
+            sonuc: '$TKT = AKT + KKT$ ispatlanmıştır. İki tarafı $TKT$’ye bölersek $1 = \\frac{AKT}{TKT} + \\frac{KKT}{TKT} \\implies R^2 = \\frac{AKT}{TKT} = 1 - \\frac{KKT}{TKT}$ elde edilir.'
+          },
+          {
+            baslik: 'Defterdeki 5 Gözlemli Tam Sayısal Uygulama (Notlar §16): $(3,7), (2,5), (6,11), (4,5), (8,13)$',
+            adimlar: [
+              { islem: '$$\\bar{X} = \\frac{3+2+6+4+8}{5} = 4{,}6, \\qquad \\bar{Y} = \\frac{7+5+11+5+13}{5} = 8{,}2$$', gerekce: 'Beş gözlemin örneklem ortalamaları hesaplanır.' },
+              { islem: '$$\\sum(X_i - \\bar{X})^2 = 23{,}2, \\qquad \\sum(X_i - \\bar{X})(Y_i - \\bar{Y}) = 34{,}4, \\qquad TKT = \\sum(Y_i - \\bar{Y})^2 = 52{,}8$$', gerekce: 'Ortalamadan sapmaların kareleri ve çarpımları toplanır.' },
+              { islem: '$$\\hat{\\beta}_2 = \\frac{34{,}4}{23{,}2} \\approx 1{,}483, \\qquad \\hat{\\beta}_1 = 8{,}2 - 1{,}483(4{,}6) \\approx 1{,}379$$', gerekce: 'SEKK eğim ve sabit terim tahminleri bulunur (Bölüm 02 simülasyonundaki tam optimum değerler!).' },
+              { islem: '$$KKT = \\sum \\hat{u}_i^2 \\approx 1{,}793, \\qquad AKT = TKT - KKT \\approx 51{,}007$$', gerekce: 'Her gözlem için $\\hat{Y}_i$ ve $\\hat{u}_i = Y_i - \\hat{Y}_i$ hesaplanıp kareleri toplanır.' }
+            ],
+            sonuc: '$R^2 = 1 - \\frac{1{,}793}{52{,}8} \\approx 0{,}966$ (%96,6). Düzeltilmiş $\\bar{R}^2 = 1 - (1 - 0{,}966)\\frac{5-1}{5-2} \\approx 0{,}955$.'
+          }
+        ],
         simulasyon: 'sim-varyans-r2'
       }
     ],
@@ -105,7 +129,7 @@
             basamak: 2,
             adimlar: [
               '$AKT = TKT - KKT = ' + tkt + ' - ' + kkt + ' = ' + (tkt - kkt) + '$.',
-              '$R^2 = 1 - \\dfrac{KKT}{TKT} = 1 - \\dfrac{' + kkt + '}{' + tkt + '} = ' + String(r2.toFixed(2)).replace('.', ',') + '$ (Y\'deki değişimin %' + Math.round(r2 * 100) + '\'i modelle açıklanmaktadır).'
+              '$R^2 = 1 - \\dfrac{KKT}{TKT} = 1 - \\dfrac{' + kkt + '}{' + tkt + '} = ' + String(r2.toFixed(2)).replace('.', ',') + '$ ($Y$’deki değişimin %' + Math.round(r2 * 100) + '’i modelle açıklanmaktadır).'
             ]
           };
         }
@@ -114,15 +138,15 @@
     dogruYanlis: [
       {
         id: 'b04-dy1',
-        onerme: '“$Y_i = \\beta_1 + \\beta_2 X_i + u_i$ modelindeki $\\hat{\\beta}_2$\'nin varyansı $X$\'teki değişkenlik ile gözlem sayısı arttıkça yükselmektedir.” (2020–2021 Güz Arasınavı, Soru 4b)',
+        onerme: '“$Y_i = \\beta_1 + \\beta_2 X_i + u_i$ modelindeki $\\hat{\\beta}_2$’nin varyansı $X$’teki değişkenlik ile gözlem sayısı arttıkça yükselmektedir.” (2020–2021 Güz Arasınavı, Soru 4b)',
         dogru: false,
-        aciklama: '<strong>Yanlış.</strong> $\\text{Var}(\\hat{\\beta}_2) = \\frac{\\sigma^2}{\\sum(X_i - \\bar{X})^2}$ formülünde $X$\'teki değişkenlik ve gözlem sayısı ($n$) <strong>paydada</strong> yer alır. Dolayısıyla $X$ değişkenliği ve $n$ arttıkça payda büyür ve $\\text{Var}(\\hat{\\beta}_2)$ <strong>azalır</strong> (tahmin daha etkin hâle gelir).'
+        aciklama: '<strong>Yanlış.</strong> $\\text{Var}(\\hat{\\beta}_2) = \\frac{\\sigma^2}{\\sum(X_i - \\bar{X})^2}$ formülünde $X$’teki değişkenlik ve gözlem sayısı ($n$) <strong>paydada</strong> yer alır. Dolayısıyla $X$ değişkenliği ve $n$ arttıkça payda büyür ve $\\text{Var}(\\hat{\\beta}_2)$ <strong>azalır</strong> (tahmin daha etkin hâle gelir).'
       },
       {
         id: 'b04-dy2',
         onerme: '“Bir regresyon modelinde açıklayan değişken sayısı arttıkça, kalıntı kareleri toplamı artarken, belirlilik katsayısı azalmaktadır.” (2020–2021 Güz Final Sınavı, Soru 5a)',
         dogru: false,
-        aciklama: '<strong>Yanlış — tam tersi!</strong> Modele yeni açıklayan değişken eklendikçe SEKK daha esnek bir uyum sağladığından $KKT = \\sum \\hat{u}_i^2$ <strong>azalır</strong> (veya en kötü ihtimalle sabit kalır); $TKT$ değişmediği için $R^2 = 1 - KKT/TKT$ <strong>artar</strong> (veya sabit kalır). Azalabilen büyüklük $R^2$ değil, düzeltilmiş $\\bar{R}^2$\'dir.'
+        aciklama: '<strong>Yanlış — tam tersi!</strong> Modele yeni açıklayan değişken eklendikçe SEKK daha esnek bir uyum sağladığından $KKT = \\sum \\hat{u}_i^2$ <strong>azalır</strong> (veya en kötü ihtimalle sabit kalır); $TKT$ değişmediği için $R^2 = 1 - KKT/TKT$ <strong>artar</strong> (veya sabit kalır). Azalabilen büyüklük $R^2$ değil, düzeltilmiş $\\bar{R}^2$’dir.'
       }
     ],
     ozetDonus: 'İki tahminci de sapmasızsa varyansı en küçük (en dar yayılımlı) olan en etkindir. Modele ilgisiz bir değişken eklendiğinde bile $KKT$ düşeceğinden $R^2$ yapay olarak artar; bu yüzden farklı değişken sayılı modeller $R^2$ ile değil düzeltilmiş $\\bar{R}^2$ ile karşılaştırılır.'
@@ -137,32 +161,56 @@
     baslik: 'Fonksiyon Kalıpları: Eğim, Yorum, Esneklik, Polinomlar ve Cobb–Douglas',
     kisaAd: 'Fonksiyon Kalıpları ve Esneklik',
     soru: 'Regresyon çıktısında $\\hat{\\beta}_2 = 0{,}085$ gördüğümüzde “0,085 TL artış” mı, “%8,5 artış” mı yoksa “%0,085 artış” mı demeliyiz?',
-    etiketler: ['4 Temel Kalıp', 'Esneklik', 'Polinom (Yaş²)', 'Cobb–Douglas', 'Simülasyon'],
+    etiketler: ['4 Temel Kalıp', 'Esneklik Türetimleri', 'Engel & Ücret Örnekleri', 'Polinom & Cobb–Douglas', 'Simülasyon'],
     beceriler: [
-      '4 temel fonksiyon kalıbında (Lin-Lin, Log-Lin, Lin-Log, Log-Log) eğimi ($dY/dX$), katsayı yorumunu ve esnekliği ($\\varepsilon_{YX}$) hatasız çıkarmak',
+      'mutlak ($dY$), oransal ($dY/Y$) ve yüzdesel ($100\\cdot dY/Y$) değişim ayrımını yapmak',
+      '4 temel fonksiyon kalıbında (Lin-Lin, Log-Lin, Lin-Log, Log-Log) eğimi ($dY/dX$), katsayı yorumunu ve esnekliği ($\\varepsilon_{YX}$) türeterek çıkarmak',
       'polinom modellerde ($\\text{Ücret} = \\beta_1 + \\beta_2 \\text{Yaş} + \\beta_3 \\text{Yaş}^2$) marjinal etkiyi ve dönüm noktasını ($-\\beta_2/(2\\beta_3)$) türetmek',
       'Cobb–Douglas üretim fonksiyonunu logaritma alarak doğrusallaştırmak ve ölçeğe göre getiri ($\\beta_2 + \\beta_3$) yorumu yapmak'
     ],
     sikHata: {
-      baslik: 'Log–Lin modelde $\\beta_2$\'yi 100 ile çarpmayı unutmak veya Log–Log ile karıştırmak',
-      metin: '<p>$\\ln Y = \\beta_1 + \\beta_2 X$ (Log–Lin) modelinde $X$ 1 birim arttığında $Y$ yaklaşık <strong>$\\%(100 \\cdot \\beta_2)$</strong> değişir (örn. $\\beta_2 = 0{,}085 \\implies \\%8{,}5$). Oysa $\\ln Y = \\beta_1 + \\beta_2 \\ln X$ (Log–Log) modelinde 100 ile çarpılmaz: $X$ %1 artınca $Y$ doğrudan <strong>$\\%\\beta_2$</strong> değişir!</p>'
+      baslik: 'Log–Lin modelde $\\beta_2$’yi 100 ile çarpmayı unutmak veya Log–Log ile karıştırmak',
+      metin: '<p>$\\ln Y = \\beta_1 + \\beta_2 X$ (Log–Lin) modelinde $X$ 1 birim arttığında $Y$ yaklaşık <strong>$\\%(100 \\cdot \\beta_2)$</strong> değişir (örn. $\\beta_2 = 0{,}085 \\implies \\%8{,}5$). Oysa $\\ln Y = \\beta_1 + \\beta_2 \\ln X$ (Log–Log) modelinde 100 ile çarpılmaz: $X$ %1 artınca $Y$ doğrudan <strong>$\\%\\beta_2$</strong> değişir! Pratik kural: <em>Logaritma hangi taraftaysa o taraf “yüzde”, logaritmasız taraf ise “birim” olarak okunur.</em></p>'
     },
     adimlar: [
       {
-        baslik: 'Dört temel fonksiyon kalıbının karşılaştırma matrisi',
+        baslik: 'Dört temel fonksiyon kalıbı: sözel mantık, karşılaştırma matrisi ve örnekler',
         icerik:
-          '<p>Ekonometrik yorumun anahtarı üç değişim türünü bilmektir: <strong>mutlak değişim</strong> ($dY$), <strong>oransal değişim</strong> ($dY/Y = d\\ln Y$) ve <strong>yüzdesel değişim</strong> ($100 \\cdot dY/Y$). <span class="k-ref" data-k="esneklik">Esneklik</span> ise daima $\\varepsilon_{YX} = \\frac{dY}{dX} \\cdot \\frac{X}{Y}$ olarak tanımlanır:</p>' +
+          '<p>İktisadi değişkenleri her zaman düz (doğrusal) hâliyle modele koymayız. Örneğin 1 yıl ek eğitimin bir işçinin maaşını “sabit 2.000 TL” artırdığını söylemek yerine “maaşını yaklaşık <strong>%8</strong> artırdığını” söylemek iktisadi olarak çok daha anlamlıdır; çünkü hem enflasyondan etkilenmez hem de para biriminden (TL, dolar, avro) bağımsızdır. İşte bu yüzden doğal logaritma ($\\ln$) kullanırız.</p>' +
+          '<p>Kalıpları ezberlemek yerine şu üç değişim türünü bilmeniz yeterlidir: <strong>mutlak değişim</strong> ($dY$), <strong>oransal değişim</strong> ($dY/Y = d(\\ln Y)$) ve <strong>yüzdesel değişim</strong> ($100 \\cdot dY/Y$). <span class="k-ref" data-k="esneklik">Esneklik</span> ise her modelde aynı evrensel formülle hesaplanır: $\\varepsilon_{YX} = \\frac{dY/Y}{dX/X} = \\frac{dY}{dX} \\cdot \\frac{X}{Y}$.</p>' +
           '<div class="tablo-kap"><table class="veri-tablo"><thead><tr><th>Model Kalıbı</th><th>Denklem</th><th>Eğim ($\\frac{dY}{dX}$)</th><th>$\\beta_2$ Yorumu</th><th>Esneklik ($\\varepsilon_{YX}$)</th></tr></thead><tbody>' +
           '<tr><td><strong>Lin–Lin</strong> (Doğrusal)</td><td>$Y = \\beta_1 + \\beta_2 X$</td><td>$\\beta_2$ (sabit)</td><td>$X$ 1 birim $\\uparrow \\implies Y$ $\\beta_2$ birim değişir</td><td>$\\beta_2 \\cdot \\frac{X}{Y}$ (değişken)</td></tr>' +
           '<tr><td><strong>Log–Lin</strong> (<span class="k-ref" data-k="yarı-logaritmik model">Büyüme</span>)</td><td>$\\ln Y = \\beta_1 + \\beta_2 X$</td><td>$\\beta_2 \\cdot Y$</td><td>$X$ 1 birim $\\uparrow \\implies Y$ %$(100\\beta_2)$ değişir</td><td>$\\beta_2 \\cdot X$</td></tr>' +
           '<tr><td><strong>Lin–Log</strong> (Yarı-Log)</td><td>$Y = \\beta_1 + \\beta_2 \\ln X$</td><td>$\\frac{\\beta_2}{X}$</td><td>$X$ %1 $\\uparrow \\implies Y$ $\\frac{\\beta_2}{100}$ birim değişir</td><td>$\\frac{\\beta_2}{Y}$</td></tr>' +
           '<tr><td><strong>Log–Log</strong> (Çift-Log)</td><td>$\\ln Y = \\beta_1 + \\beta_2 \\ln X$</td><td>$\\beta_2 \\cdot \\frac{Y}{X}$</td><td>$X$ %1 $\\uparrow \\implies Y$ %$\\beta_2$ değişir</td><td>$\\beta_2$ (<strong>sabit!</strong>)</td></tr>' +
           '</tbody></table></div>',
+        turetimler: [
+          {
+            baslik: 'Adım adım türetim (Notlar §12): 4 Fonksiyon Kalıbında Eğim ve Esneklik Formüllerinin Çıkarılması',
+            adimlar: [
+              { islem: '$$\\textbf{1) Lin–Lin: } Y = \\beta_1 + \\beta_2 X \\implies \\frac{dY}{dX} = \\beta_2, \\quad \\varepsilon_{YX} = \\frac{dY}{dX}\\frac{X}{Y} = \\beta_2 \\frac{X}{Y}$$', gerekce: 'Eğim sabittir; ancak esneklik her $(X,Y)$ noktasında değişir (uygulamada ortalama noktasında $\\beta_2 \\frac{\\bar{X}}{\\bar{Y}}$ hesaplanır).' },
+              { islem: '$$\\textbf{2) Log–Lin: } \\ln Y = \\beta_1 + \\beta_2 X \\implies \\frac{1}{Y}\\frac{dY}{dX} = \\beta_2 \\implies \\frac{dY}{dX} = \\beta_2 Y$$', gerekce: 'Logaritma türevi $\\frac{d(\\ln Y)}{dX} = \\frac{1}{Y}\\frac{dY}{dX}$ kullanılır. İki taraf $100$ ile çarpılırsa $100\\frac{dY}{Y} = (100\\beta_2)dX$ (yüzde değişim). Esneklik: $\\varepsilon_{YX} = (\\beta_2 Y)\\frac{X}{Y} = \\beta_2 X$.' },
+              { islem: '$$\\textbf{3) Lin–Log: } Y = \\beta_1 + \\beta_2 \\ln X \\implies \\frac{dY}{dX} = \\frac{\\beta_2}{X}$$', gerekce: '$dY = \\beta_2 \\frac{dX}{X} = \\frac{\\beta_2}{100}\\left(100\\frac{dX}{X}\\right)$ yazıldığı için $X$ %1 artınca $Y$ mutlak $\\frac{\\beta_2}{100}$ birim değişir. Esneklik: $\\varepsilon_{YX} = \\frac{\\beta_2}{X}\\cdot\\frac{X}{Y} = \\frac{\\beta_2}{Y}$.' },
+              { islem: '$$\\textbf{4) Log–Log: } \\ln Y = \\beta_1 + \\beta_2 \\ln X \\implies \\frac{dY}{Y} = \\beta_2 \\frac{dX}{X} \\implies \\frac{dY}{dX} = \\beta_2 \\frac{Y}{X}$$', gerekce: 'Esneklik doğrudan $\\varepsilon_{YX} = \\left(\\beta_2 \\frac{Y}{X}\\right)\\frac{X}{Y} = \\beta_2$ çıkar; yani eğim her noktada değişirken <strong>esneklik tüm eğri boyunca sabittir</strong>!' }
+            ],
+            sonuc: 'Dört kalıbın hiçbirini ezberlemenize gerek yoktur: yalnızca $d(\\ln Z) = dZ/Z$ kuralını bilmek tüm tabloyu 30 saniyede üretir.'
+          }
+        ],
         kutular: [
+          {
+            tip: 'sezgi',
+            baslik: 'Ders Notlarındaki 4 Somut İktisat Örneği (Notlar §12)',
+            metin: '<ul>' +
+              '<li><strong>Lin–Lin (Ücret):</strong> $\\text{Ücret} = 10.000 + 1.500\\,\\text{Eğitim}$ ($\\bar{X}=10,\\;\\bar{Y}=25.000$). Eğitim $+1$ yıl $\\implies$ ücret $+1.500$ TL; ortalama esneklik $\\varepsilon = 1.500 \\times \\frac{10}{25.000} = 0{,}6$.</li>' +
+              '<li><strong>Log–Lin (Mincer Ücret):</strong> $\\ln(\\text{Ücret}) = 9{,}33 + 0{,}08\\,\\text{Eğitim}$. Eğitim $+1$ yıl $\\implies$ ücret ortalama <strong>%8</strong> artar ($100 \\times 0{,}08$).</li>' +
+              '<li><strong>Lin–Log (Engel Eğrisi):</strong> $\\text{Gıda} = -13.160 + 2.000\\,\\ln(\\text{Harcama})$ ($\\bar{Y}=8.000$). Toplam harcama <strong>%1</strong> artınca gıda harcaması $2.000/100 = 20$ TL artar; esneklik $\\varepsilon = 2.000/8.000 = 0{,}25 < 1$ (zorunlu mal!).</li>' +
+              '<li><strong>Log–Log (Talep):</strong> $\\ln(\\text{Miktar}) = 11{,}60 - 1{,}2\\,\\ln(\\text{Fiyat})$. Fiyat %1 artınca talep %1,2 azalır; fiyat esnekliği sabit $-1{,}2$ (esnek talep).</li>' +
+              '</ul>'
+          },
           {
             tip: 'cozum',
             baslik: 'Çıkmış Sınav Örneği (2020–2021 Final, Soru 2)',
-            metin: '<p>Model: $\\ln(\\text{Tüketim}_i) = 0{,}3 + 0{,}2\\,\\ln(\\text{Gelir}_i) + 0{,}6\\,\\text{Servet}_i$</p><ul><li><strong>$\\ln(\\text{Gelir})$ katsayısı ($0{,}2$):</strong> Log–Log ilişkidir. Servet sabitken (<em>ceteris paribus</em>) gelir <strong>%1</strong> arttığında tüketim ortalama <strong>%0,2</strong> artar (tüketimin gelir esnekliği $0{,}2$\'dir).</li><li><strong>Servet katsayısı ($0{,}6$):</strong> Log–Lin ilişkidir. Gelir sabitken servet <strong>1 birim</strong> arttığında tüketim ortalama $100 \\times 0{,}6 = $ <strong>%60</strong> artar.</li></ul>'
+            metin: '<p>Model: $\\ln(\\text{Tüketim}_i) = 0{,}3 + 0{,}2\\,\\ln(\\text{Gelir}_i) + 0{,}6\\,\\text{Servet}_i$</p><ul><li><strong>$\\ln(\\text{Gelir})$ katsayısı ($0{,}2$):</strong> Log–Log ilişkidir. Servet sabitken (<em>ceteris paribus</em>) gelir <strong>%1</strong> arttığında tüketim ortalama <strong>%0,2</strong> artar (tüketimin gelir esnekliği $0{,}2$’dir).</li><li><strong>Servet katsayısı ($0{,}6$):</strong> Log–Lin ilişkidir. Gelir sabitken servet <strong>1 birim</strong> arttığında tüketim ortalama $100 \\times 0{,}6 = $ <strong>%60</strong> artar.</li></ul>'
           }
         ],
         simulasyon: 'sim-fonksiyon'
@@ -170,17 +218,28 @@
       {
         baslik: 'Polinom modeller (Yaş–Ücret) ve Cobb–Douglas üretim fonksiyonu',
         icerik:
-          '<p>İktisatta yaş–ücret veya çıktı–maliyet ilişkileri her zaman sabit eğimli değildir. <span class="k-ref" data-k="polinom model">Polinom modeller</span> parametrelerde doğrusallığı koruyarak azalan marjinal etkiyi yakalar:</p>' +
+          '<p>Gerçek iktisadi ilişkiler çoğu zaman sabit eğimli değildir. Örneğin yaş ilerledikçe deneyim biriktiği için ücretler önce hızla artar; ancak orta yaşlardan sonra bu artış yavaşlar ve emekliliğe yaklaştıkça ücret düzleşebilir ya da düşebilir. Benzer şekilde firmaların toplam maliyet eğrileri de $U$ veya $S$ biçimlidir. <span class="k-ref" data-k="polinom model">Polinom modeller</span>, parametrelerde doğrusallığı bozmadan (yani hâlâ SEKK kullanabilerek!) bu eğrisel ilişkileri yakalar:</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Karesel Yaş–Ücret Modeli (s. 39–42 &amp; 2020–21 Vize Q3)</span>$$\\text{Ücret}_i = \\beta_1 + \\beta_2 \\text{Yaş}_i + \\beta_3 \\text{Yaş}_i^2 + u_i \\implies \\frac{\\partial \\text{Ücret}}{\\partial \\text{Yaş}} = \\beta_2 + 2\\beta_3 \\text{Yaş}, \\qquad \\text{Yaş}^* = -\\frac{\\beta_2}{2\\beta_3}$$</div>' +
-          '<p>$\\beta_2 > 0$ ve $\\beta_3 < 0$ olduğunda yaş arttıkça ücret önce artar (azalan hızla), dönüm noktası $\\text{Yaş}^* = -\\beta_2 / (2\\beta_3)$ noktasında zirve yapar, ardından düşer.</p>' +
-          '<p><strong><span class="k-ref" data-k="Cobb-Douglas">Cobb–Douglas Üretim Fonksiyonu</span>:</strong> Çarpımsal model $Q_i = A K_i^{\\beta_2} L_i^{\\beta_3} e^{u_i}$ her iki tarafın doğal logaritması alınarak doğrusallaştırılır:</p>' +
+          '<p><strong>Sözel okuma:</strong> $\\beta_2 > 0$ ve $\\beta_3 < 0$ olduğunda yaşın ücrete marjinal etkisi sabit değildir; her yaşta farklıdır. Genç yaşlarda marjinal etki pozitiftir ama yaş büyüdükçe $2\\beta_3\\text{Yaş}$ negatif terimi ağırlaşır; $\\text{Yaş}^* = -\\beta_2/(2\\beta_3)$ noktasında ücret zirve yapar, sonrasında düşüşe geçer. Üçüncü derece modelde ($\\beta_4\\text{Yaş}^3$) ise marjinal etki $\\beta_2 + 2\\beta_3\\text{Yaş} + 3\\beta_4\\text{Yaş}^2$ olur.</p>' +
+          '<p><strong><span class="k-ref" data-k="Cobb-Douglas">Cobb–Douglas Üretim Fonksiyonu</span>:</strong> Üretim teorisinde çıktıyı sermaye ($K$) ve emeğe ($L$) bağlayan çarpımsal model $Q_i = A K_i^{\\beta_2} L_i^{\\beta_3} e^{u_i}$ başlangıçta parametrelerde doğrusal değildir; ancak her iki tarafın doğal logaritması alınarak <em>tamamen doğrusal bir çift-log modele</em> dönüştürülür:</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Doğrusallaştırılmış Cobb–Douglas Modeli</span>$$\\ln Q_i = \\beta_1 + \\beta_2 \\ln K_i + \\beta_3 \\ln L_i + u_i \\qquad (\\beta_1 = \\ln A)$$</div>' +
-          '<p>Burada $\\beta_2$ üretimin sermayeye ($K$) göre esnekliği, $\\beta_3$ üretimin emeğe ($L$) göre esnekliğidir. <strong>Ölçeğe göre getiri</strong> $\\beta_2 + \\beta_3$ toplamıyla ölçülür: toplam $=1$ ise sabit, $>1$ ise artan, $<1$ ise azalan getiri vardır.</p>',
+          '<p>Burada $\\beta_2$ üretimin sermayeye ($K$) göre esnekliği, $\\beta_3$ üretimin emeğe ($L$) göre esnekliğidir. <strong>Ölçeğe göre getiri</strong> $\\beta_2 + \\beta_3$ toplamıyla ölçülür: tüm girdiler (hem $K$ hem $L$) %1 artırıldığında çıktı %$(\\beta_2 + \\beta_3)$ artar. Dolayısıyla $\\beta_2 + \\beta_3 = 1$ ise <strong>sabit</strong>, $>1$ ise <strong>artan</strong>, $<1$ ise <strong>azalan</strong> getiri vardır.</p>',
+        turetimler: [
+          {
+            baslik: 'Adım adım türetim (Notlar §12 & §22.2): Cobb–Douglas Doğrusallaştırma ve Karesel Dönüm Noktası',
+            adimlar: [
+              { islem: '$$Q_i = A \\cdot K_i^{\\beta_2} \\cdot L_i^{\\beta_3} \\cdot e^{u_i} \\implies \\ln Q_i = \\ln(A \\cdot K_i^{\\beta_2} \\cdot L_i^{\\beta_3} \\cdot e^{u_i})$$', gerekce: 'Çarpımsal Cobb–Douglas modelinin iki tarafının doğal logaritması alınır.' },
+              { islem: '$$\\ln Q_i = \\underbrace{\\ln A}_{\\beta_1} + \\beta_2 \\ln K_i + \\beta_3 \\ln L_i + u_i$$', gerekce: '$\\ln(ab)=\\ln a + \\ln b$, $\\ln(a^b)=b\\ln a$ ve $\\ln(e^u)=u$ kurallarıyla model parametrelerde doğrusal (SEKK ile tahmin edilebilir) hâle gelir.' },
+              { islem: '$$\\frac{\\partial \\text{Ücret}}{\\partial \\text{Yaş}} = \\beta_2 + 2\\beta_3 \\text{Yaş} = 0 \\implies \\text{Yaş}^* = -\\frac{\\beta_2}{2\\beta_3}$$', gerekce: 'Karesel modelde marjinal etki sıfıra eşitlenerek maksimum/minimum dönüm noktası bulunur ($\\beta_3 < 0$ ise ikinci türev $2\\beta_3 < 0$ olduğundan maksimumdur!).' }
+            ],
+            sonuc: 'Cobb–Douglas modeli logaritma ile doğrusallaştırılır; karesel polinom modelde zirve noktası daima $-\\beta_2/(2\\beta_3)$’tür.'
+          }
+        ],
         kutular: [
           {
             tip: 'duzeltme',
             baslik: 'Notlardaki İfade Düzeltmesi (10. Hafta PDF, s. 2)',
-            metin: '<p>El yazısı notta “$\\beta_2$\'nin $K$\'ya göre esnekliği” yazılmış. Doğrusu: <strong>$\\beta_2$, üretimin ($Q$ veya $Y$\'nin) sermayeye ($K$) göre esnekliğidir</strong>; $\\beta_3$ ise üretimin emeğe ($L$) göre esnekliğidir.</p>'
+            metin: '<p>El yazısı notta “$\\beta_2$’nin $K$’ya göre esnekliği” yazılmış. Doğrusu: <strong>$\\beta_2$, üretimin ($Q$ veya $Y$’nin) sermayeye ($K$) göre esnekliğidir</strong>; $\\beta_3$ ise üretimin emeğe ($L$) göre esnekliğidir.</p>'
           }
         ]
       }
@@ -233,11 +292,11 @@
         siklar: [
           { metin: '$Y$ %40 artar.', dogru: false, geri: 'Bu yorum Log–Log model için geçerli olurdu; burada $Y$ logaritmasızdır.' },
           { metin: '$Y$ mutlak olarak $0{,}40$ birim artar.', dogru: true, geri: 'Doğru! Lin–Log modelde $X$ %1 arttığında $Y$ mutlak olarak $\\beta_2 / 100 = 40 / 100 = 0{,}40$ birim değişir.' },
-          { metin: '$Y$ mutlak olarak $40$ birim artar.', dogru: false, geri: '$40$ birim artması için $\\ln X$\'in 1 birim (yaklaşık %100) artması gerekir.' }
+          { metin: '$Y$ mutlak olarak $40$ birim artar.', dogru: false, geri: '$40$ birim artması için $\\ln X$’in 1 birim (yaklaşık %100) artması gerekir.' }
         ]
       }
     ],
-    ozetDonus: 'Katsayının birimi tamamen fonksiyon kalıbına bağlıdır: Lin–Lin\'de doğrudan $0{,}085$ TL, Log–Lin\'de $100 \\times 0{,}085 = \\%8{,}5$ artış, Log–Log\'da ise %1 artışa karşılık %$0{,}085$ artış (sabit esneklik) anlamına gelir.'
+    ozetDonus: 'Katsayının birimi tamamen fonksiyon kalıbına bağlıdır: Lin–Lin’de doğrudan $0{,}085$ TL, Log–Lin’de $100 \\times 0{,}085 = \\%8{,}5$ artış, Log–Log’da ise %1 artışa karşılık %$0{,}085$ artış (sabit esneklik) anlamına gelir.'
   };
 
   /* ================================================================
@@ -249,11 +308,12 @@
     baslik: 'Tekil Hipotez Testleri ($t$ Testi), Güven Aralıkları ve Katsayı Bileşimleri',
     kisaAd: 't Testi ve Katsayı Bileşimleri',
     soru: 'Tahmin ettiğimiz bir katsayının tesadüften değil gerçekten sıfırdan (veya belirli bir sayıdan) farklı olduğuna nasıl karar veririz?',
-    etiketler: ['t Testi (4 Aşama)', 'Güven Aralığı', 'β₂+β₃=1 & β₂=β₃', 'Model 1 (n=1200)', 'Simülasyon'],
+    etiketler: ['t Testi (4 Aşama)', 'Güven Aralığı', 'se(β̂₂±β̂₃) İspatı', 'Model 1 (n=1200)', 'Simülasyon'],
     beceriler: [
+      'hipotez testinin mantığını ($H_0$ masumiyet karinesi, $\\alpha$ anlamlılık düzeyi, neden “$H_0$ kabul edildi” yerine “$H_0$ reddedilemez” dendiği) sözel olarak açıklamak',
       'tekil katsayı sınamasını ($H_0: \\beta_j = a$ ve anlamlılık testi $a=0$) 4 aşamalı akademik düzende yürütmek',
       'çift yönlü ($\\pm t_{\\alpha/2; n-k} \\approx \\pm 2$) ve tek yönlü ($\\pm 1{,}645$) kritik değer ayrımını uygulamak',
-      'katsayı toplamı ($H_0: \\beta_2 + \\beta_3 = 1$, $+2\\text{Cov}$) ile iki katsayının eşitliği ($H_0: \\beta_2 = \\beta_3$, $-2\\text{Cov}$) testlerini hatasız kurmak',
+      'katsayı toplamı ($H_0: \\beta_2 + \\beta_3 = 1$, $+2\\text{Cov}$) ile iki katsayının eşitliği ($H_0: \\beta_2 = \\beta_3$, $-2\\text{Cov}$) standart hata formüllerini türetmek ve uygulamak',
       'güven aralığını yorumlamak ve standart hata ile aralık genişliği arasındaki ilişkiyi açıklamak'
     ],
     sikHata: {
@@ -262,18 +322,24 @@
     },
     adimlar: [
       {
-        baslik: 'Tekil katsayının sınanması: $t$ testinin 4 aşaması ve güven aralığı',
+        baslik: 'Hipotez testinin sözel mantığı, $t$ testinin 4 aşaması ve güven aralığı',
         icerik:
-          '<p>Çoklu doğrusal regresyon $Y_i = \\beta_1 + \\beta_2 X_{2i} + \\dots + \\beta_k X_{ki} + u_i$ modelinde tek bir doğrusal kısıt içeren her hipotez <span class="k-ref" data-k="t testi">$t$ testi</span> ile sınanır (10. Hafta PDF, s. 1–2):</p>' +
+          '<p>Örneklemimizden $\\hat{\\beta}_2 = 0{,}085$ bulduk. Peki anakütledeki gerçek $\\beta_2$ aslında $0$ olsaydı, sadece örnekleme şansıyla $0{,}085$ bulma ihtimalimiz nedir? <strong>Hipotez testi</strong> tıpkı bir mahkeme duruşması gibi çalışır: <strong>Sıfır hipotezi ($H_0$)</strong> sanığın “masumiyet karinesi”dir (aksi güçlü delille kanıtlanana dek doğru varsayılır). Elimizdeki veri (yani $t_{\\text{hes}}$) bu varsayımla bağdaşmayacak kadar uçta kalıyorsa $H_0$’ı <strong>reddederiz</strong>. Yeterli delil yoksa $H_0$’ın kesin doğru olduğunu kanıtlamış olmayız; bu yüzden istatistikte “$H_0$ kabul edildi” değil, <strong>“$H_0$ reddedilemez”</strong> deriz!</p>' +
+          '<p>Peki $t_{\\text{hes}} = \\frac{\\hat{\\beta}_j - a}{\\text{se}(\\hat{\\beta}_j)}$ neyi ölçer? Pay, tahminimle iddia ettiğim $a$ değeri arasındaki <strong>mesafedir</strong>; payda ise tahminimin tipik <strong>belirsizliğidir (standart hatası)</strong>. Yani $t_{\\text{hes}}$, basitçe <em>“Tahminim, $H_0$ iddiasından kaç standart hata uzakta?”</em> sorusunun yanıtıdır. Eğer $2$ standart hatadan daha uzaktaysa ($|t_{\\text{hes}}| > 2$), bu farkın tesadüf olma olasılığı %5’ten küçüktür!</p>' +
           '<ol>' +
-            '<li><strong>0. Aşama (Hipotezler):</strong> Çift yönlüde $H_0: \\beta_j = a$, $H_1: \\beta_j \\neq a$ (anlamlılık testi için $a = 0$). Tek yönlüde $H_0: \\beta_j \\le a$, $H_1: \\beta_j > a$.</li>' +
+            '<li><strong>0. Aşama (Hipotezler):</strong> Çift yönlüde $H_0: \\beta_j = a$, $H_1: \\beta_j \\neq a$ (anlamlılık testi için $a = 0$). Tek yönlüde $H_0: \\beta_j \\le a$, $H_1: \\beta_j > a$ (veya tersi).</li>' +
             '<li><strong>1. Aşama (Hesaplanan $t$):</strong> $t_{\\text{hes}} = \\dfrac{\\hat{\\beta}_j - a}{\\text{se}(\\hat{\\beta}_j)}$.</li>' +
             '<li><strong>2. Aşama (Tablo $t$):</strong> $sd = n - k$ ile çift yönlüde $\\pm t_{\\alpha/2; n-k}$, tek yönlüde $+t_{\\alpha; n-k}$ (veya $-t_{\\alpha; n-k}$). <em><span class="k-ref" data-k="parmak kuralı">Parmak kuralı</span> ($n \\ge 30, \\alpha = 0{,}05$):</em> çift yönlü $\\pm 2$ ($\\pm 1{,}96$), tek yönlü $\\pm 1{,}645$.</li>' +
-            '<li><strong>3. Aşama (Karar):</strong> $|t_{\\text{hes}}| > t_{\\alpha/2; n-k}$ ise $H_0$ <strong>reddedilir</strong> (katsayı istatistiksel olarak anlamlıdır); arada kalırsa $H_0$ reddedilemez.</li>' +
+            '<li><strong>3. Aşama (Karar ve İktisadi Yorum):</strong> $|t_{\\text{hes}}| > t_{\\alpha/2; n-k}$ ise $H_0$ <strong>reddedilir</strong> (katsayı istatistiksel olarak anlamlıdır); arada kalırsa $H_0$ reddedilemez.</li>' +
           '</ol>' +
           '<div class="formul-kutu"><span class="formul-etiket">$(1-\\alpha)$ Güven Aralığı</span>$$\\hat{\\beta}_j - t_{\\alpha/2; n-k}\\cdot \\text{se}(\\hat{\\beta}_j) \\;\\le\\; \\beta_j \\;\\le\\; \\hat{\\beta}_j + t_{\\alpha/2; n-k}\\cdot \\text{se}(\\hat{\\beta}_j)$$</div>' +
-          '<p>Dikkat (2020–21 Final Q5b): <span class="k-ref" data-k="standart hata">Standart hata</span> $\\text{se}(\\hat{\\beta}_j)$ büyüdükçe <span class="k-ref" data-k="güven aralığı">güven aralığı</span> daralmaz, aksine <strong>genişler</strong> (pozitif ilişki vardır!).</p>',
+          '<p><strong>Güven aralığı ile $t$ testi ikiz kardeştir:</strong> %95 güven aralığı $a$ değerini (örneğin $0$’ı) <em>içermiyorsa</em>, $H_0: \\beta_j = a$ hipotezi %5 düzeyinde kesinlikle reddedilir. Ayrıca (2020–21 Final Q5b): <span class="k-ref" data-k="standart hata">standart hata</span> $\\text{se}(\\hat{\\beta}_j)$ büyüdükçe belirsizlik artar ve <span class="k-ref" data-k="güven aralığı">güven aralığı</span> daralmaz, aksine <strong>genişler</strong> (aralarında pozitif ilişki vardır!).</p>',
         kutular: [
+          {
+            tip: 'sezgi',
+            baslik: 'Notasyon Notu — Neden Bazı Notlarda Paydada `se`, Bazılarında `sd` Yazıyor?',
+            metin: '<p>Ders notlarının farklı sayfalarında paydada hem $\\text{se}(\\hat{\\beta}_j)$ hem de $\\text{sd}(\\hat{\\beta}_j)$ görebilirsiniz. İkisi <strong>birebir aynı sayıdır</strong>: $\\sqrt{\\widehat{\\text{Var}}(\\hat{\\beta}_j)}$. Aradaki tek fark terminolojidir: ham verinin yayılımına <em>standart sapma</em> ($\\text{sd}$), bir <strong>tahmincinin</strong> ($\\hat{\\beta}_j$) örneklemden örnekleme yayılımına ise <strong>standart hata</strong> ($\\text{se}$, <em>standard error</em>) denir. Sınav kâğıdında $\\text{se}(\\hat{\\beta}_j)$ yazmak en doğru ve risksiz gösterimdir.</p>'
+          },
           {
             tip: 'duzeltme',
             baslik: 'Dersteki Kapsamlı Uygulama (Model 1, $n = 1200, k = 5, sd = 1195$) ve Not Düzeltmesi',
@@ -285,7 +351,7 @@
               '<tr><td>Kıdem ($\\beta_4$)</td><td class="sayi">0,006</td><td class="sayi">(0,005)</td><td class="sayi">[1,20]</td><td>Anlamsız ($1{,}20 < 2$)</td></tr>' +
               '<tr><td>Kadın ($\\beta_5$)</td><td class="sayi">−0,180</td><td class="sayi">(0,030)</td><td class="sayi">[−6,00]</td><td>Kadınlar erkeklerden ortalama %18 daha az kazanır</td></tr>' +
               '</tbody></table></div>' +
-              '<p><em>Düzeltme (s. 35):</em> El yazısı notta sabit $t = [11{,}35]$ ve kadın $t = [6]$ işaretsiz yazılmıştır; doğru bölme sonuçları $1{,}250/0{,}100 = 12{,}50$, $0{,}085/0{,}007 = 12{,}14$ ve $-0{,}180/0{,}030 = -6{,}00$\'dır. Ayrıca $sd = n - k = 1200 - 5 = 1195$\'tir ($n-k-1$ değil!).</p>'
+              '<p><em>Düzeltme (s. 35):</em> El yazısı notta sabit $t = [11{,}35]$ ve kadın $t = [6]$ işaretsiz yazılmıştır; doğru bölme sonuçları $1{,}250/0{,}100 = 12{,}50$, $0{,}085/0{,}007 = 12{,}14$ ve $-0{,}180/0{,}030 = -6{,}00$’dır. Ayrıca $sd = n - k = 1200 - 5 = 1195$’tir ($n-k-1$ değil!).</p>'
           }
         ],
         simulasyon: 'sim-t-test'
@@ -293,17 +359,38 @@
       {
         baslik: 'Katsayıların doğrusal bileşimi ($\\beta_2 + \\beta_3 = 1$) ve iki katsayının eşitliği ($\\beta_2 = \\beta_3$)',
         icerik:
-          '<p>Tek bir doğrusal kısıt içerdiği için hem <strong>ölçeğe göre sabit getiri</strong> hem de <strong>iki değişkenin etkisinin eşitliği</strong> $t$ testi ile sınanır:</p>' +
+          '<p>Bazen tek bir parametreyi değil, iki parametrenin toplamını ya da farkını sınamak isteriz. Örneğin Cobb–Douglas üretim fonksiyonunda <em>“Ölçeğe göre sabit getiri var mı?”</em> ($H_0: \\beta_2 + \\beta_3 = 1$) ya da ücret modelinde <em>“Deneyim ile kıdemin ücrete etkisi eşit mi?”</em> ($H_0: \\beta_3 = \\beta_4 \\iff \\beta_3 - \\beta_4 = 0$). Dikkat: Burada hâlâ <strong>tek bir doğrusal kısıt ($q = 1$)</strong> vardır; dolayısıyla <strong>$t$ testi</strong> kullanılır!</p>' +
+          '<p>Peki paydadaki standart hatayı nasıl bulacağız? İki tahminci aynı veri setinden birlikte tahmin edildiği için genellikle bağımsız değildir — aralarında bir <strong>kovaryans</strong> ($\\text{Cov}(\\hat{\\beta}_2, \\hat{\\beta}_3)$) bulunur. Bu yüzden varyansları basitçe toplayamayız; toplamda $+2\\text{Cov}$, farkta $-2\\text{Cov}$ terimini mutlaka eklemeliyiz:</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">1) Katsayı Toplamı (Cobb–Douglas Ölçeğe Göre Sabit Getiri: $H_0: \\beta_2 + \\beta_3 = 1$)</span>$$t_{\\text{hes}} = \\frac{\\hat{\\beta}_2 + \\hat{\\beta}_3 - 1}{\\text{se}(\\hat{\\beta}_2 + \\hat{\\beta}_3)}, \\qquad \\text{se}(\\hat{\\beta}_2 + \\hat{\\beta}_3) = \\sqrt{\\text{Var}(\\hat{\\beta}_2) + \\text{Var}(\\hat{\\beta}_3) + 2\\,\\text{Cov}(\\hat{\\beta}_2, \\hat{\\beta}_3)}$$</div>' +
           '<div class="formul-kutu"><span class="formul-etiket">2) İki Katsayının Eşitliği ($H_0: \\beta_3 = \\beta_4 \\iff \\beta_3 - \\beta_4 = 0$)</span>$$t_{\\text{hes}} = \\frac{\\hat{\\beta}_3 - \\hat{\\beta}_4}{\\text{se}(\\hat{\\beta}_3 - \\hat{\\beta}_4)}, \\qquad \\text{se}(\\hat{\\beta}_3 - \\hat{\\beta}_4) = \\sqrt{\\text{Var}(\\hat{\\beta}_3) + \\text{Var}(\\hat{\\beta}_4) - 2\\,\\text{Cov}(\\hat{\\beta}_3, \\hat{\\beta}_4)}$$</div>',
+        turetimler: [
+          {
+            baslik: 'Adım adım ispat (Notlar §18.4–18.5): $\\text{se}(\\hat{\\beta}_2 + \\hat{\\beta}_3)$ ve $\\text{se}(\\hat{\\beta}_2 - \\hat{\\beta}_3)$ Formüllerinin Türetilmesi',
+            adimlar: [
+              { islem: '$$\\text{Var}(A \\pm B) = E\\Big[\\big((A \\pm B) - E(A \\pm B)\\big)^2\\Big] = E\\Big[\\big((A - \\mu_A) \\pm (B - \\mu_B)\\big)^2\\Big]$$', gerekce: 'Herhangi iki rassal değişken $A = \\hat{\\beta}_2$ ve $B = \\hat{\\beta}_3$ için varyansın tanımı yazılır.' },
+              { islem: '$$= E[(A - \\mu_A)^2] + E[(B - \\mu_B)^2] \\pm 2\\,E[(A - \\mu_A)(B - \\mu_B)]$$', gerekce: 'Tam kare açılır ve beklenen değerin doğrusallığıyla üç terime ayrılır.' },
+              { islem: '$$\\text{Var}(\\hat{\\beta}_2 + \\hat{\\beta}_3) = \\text{Var}(\\hat{\\beta}_2) + \\text{Var}(\\hat{\\beta}_3) + 2\\,\\text{Cov}(\\hat{\\beta}_2, \\hat{\\beta}_3)$$', gerekce: 'İlk iki terim varyansların, üçüncü terim ise kovaryansın tanımıdır! (Unutmayın: $\\text{Var}(\\hat{\\beta}_j) = [\\text{se}(\\hat{\\beta}_j)]^2$.)' },
+              { islem: '$$\\text{Var}(\\hat{\\beta}_2 - \\hat{\\beta}_3) = \\text{Var}(\\hat{\\beta}_2) + \\text{Var}(\\hat{\\beta}_3) - 2\\,\\text{Cov}(\\hat{\\beta}_2, \\hat{\\beta}_3)$$', gerekce: 'Farkta yalnızca kovaryans teriminin işareti eksi olur; $\\text{Var}(-\\hat{\\beta}_3) = (-1)^2\\text{Var}(\\hat{\\beta}_3) = +\\text{Var}(\\hat{\\beta}_3)$ olduğu için varyanslar daima toplanır!' }
+            ],
+            sonuc: 'Karekök alınarak $\\text{se}(\\hat{\\beta}_2 \\pm \\hat{\\beta}_3) = \\sqrt{\\text{Var}(\\hat{\\beta}_2) + \\text{Var}(\\hat{\\beta}_3) \\pm 2\\,\\text{Cov}(\\hat{\\beta}_2, \\hat{\\beta}_3)}$ elde edilir.'
+          }
+        ],
         kutular: [
           {
             tip: 'cozum',
-            baslik: 'Dersteki Uygulama (s. 37, Soru 4): Deneyim ve Kıdemin Etkileri Eşit mi?',
-            metin: '<p>Model 1\'de $\\hat{\\beta}_3 = 0{,}012$, $\\hat{\\beta}_4 = 0{,}006$, $\\text{Var}(\\hat{\\beta}_3) = 0{,}000016$, $\\text{Var}(\\hat{\\beta}_4) = 0{,}000025$ ve $\\text{Cov}(\\hat{\\beta}_3, \\hat{\\beta}_4) = 0{,}000008$ verilmiştir.</p>' +
+            baslik: 'Dersteki Uygulama 1 (s. 37, Soru 4): Deneyim ve Kıdemin Etkileri Eşit mi?',
+            metin: '<p>Model 1’de $\\hat{\\beta}_3 = 0{,}012$, $\\hat{\\beta}_4 = 0{,}006$, $\\text{Var}(\\hat{\\beta}_3) = 0{,}000016$, $\\text{Var}(\\hat{\\beta}_4) = 0{,}000025$ ve $\\text{Cov}(\\hat{\\beta}_3, \\hat{\\beta}_4) = 0{,}000008$ verilmiştir.</p>' +
               '<ol><li><strong>0. Aşama:</strong> $H_0: \\beta_3 = \\beta_4$ ($\\beta_3 - \\beta_4 = 0$), $H_1: \\beta_3 \\neq \\beta_4$.</li>' +
               '<li><strong>1. Aşama:</strong> $\\text{se}(\\hat{\\beta}_3 - \\hat{\\beta}_4) = \\sqrt{0{,}000016 + 0{,}000025 - 2(0{,}000008)} = \\sqrt{0{,}000025} = 0{,}005$. Buradan $t_{\\text{hes}} = \\frac{0{,}012 - 0{,}006}{0{,}005} = 1{,}20$.</li>' +
               '<li><strong>2–3. Aşama:</strong> $t_{\\text{tablo}} = \\pm 2$. $-2 < 1{,}20 < 2$ olduğu için <strong>$H_0$ reddedilemez</strong>: deneyim ve kıdemin ücrete etkileri arasında istatistiksel olarak anlamlı bir fark yoktur.</li></ol>'
+          },
+          {
+            tip: 'cozum',
+            baslik: 'Dersteki Uygulama 2 (hipotez testleri-3 PDF): Cobb–Douglas Ölçeğe Göre Sabit Getiri',
+            metin: '<p>Model: $\\ln Q = 0{,}5 + 0{,}7\\,\\ln K + 0{,}4\\,\\ln L$, $\\text{se}(\\hat{\\beta}_2) = 0{,}10$, $\\text{se}(\\hat{\\beta}_3) = 0{,}15$, $\\text{Cov}(\\hat{\\beta}_2, \\hat{\\beta}_3) = -0{,}005$ ($n$ büyük, $\\alpha=0{,}05$).</p>' +
+              '<ol><li><strong>0. Aşama:</strong> $H_0: \\beta_2 + \\beta_3 = 1$, $H_1: \\beta_2 + \\beta_3 \\neq 1$.</li>' +
+              '<li><strong>1. Aşama:</strong> $\\text{se}(\\hat{\\beta}_2 + \\hat{\\beta}_3) = \\sqrt{(0{,}10)^2 + (0{,}15)^2 + 2(-0{,}005)} = \\sqrt{0{,}01 + 0{,}0225 - 0{,}01} = \\sqrt{0{,}0225} = 0{,}15$. Buradan $t_{\\text{hes}} = \\frac{0{,}7 + 0{,}4 - 1}{0{,}15} = \\frac{0{,}10}{0{,}15} = 0{,}67$.</li>' +
+              '<li><strong>2–3. Aşama:</strong> $|0{,}67| < 2$ olduğundan <strong>$H_0$ reddedilemez</strong>: veri ölçeğe göre sabit getiriyle tutarlıdır.</li></ol>'
           },
           {
             tip: 'duzeltme',
@@ -342,7 +429,7 @@
           var b3 = ilk ? 0.012 : rng.sec([0.012, 0.020, 0.018]);
           var b4 = ilk ? 0.006 : rng.sec([0.006, 0.008, 0.010]);
           var v3 = 0.000016, v4 = 0.000025, cov = 0.000008;
-          var seDiff = Math.sqrt(v3 + v4 - 2 * cov); // 0.005
+          var seDiff = Math.sqrt(v3 + v4 - 2 * cov);
           var tVal = (b3 - b4) / seDiff;
           return {
             problem: '$\\hat{\\beta}_3 = ' + String(b3).replace('.', ',') + '$, $\\hat{\\beta}_4 = ' + String(b4).replace('.', ',') + '$, $\\text{Var}(\\hat{\\beta}_3) = 0{,}000016$, $\\text{Var}(\\hat{\\beta}_4) = 0{,}000025$ ve $\\text{Cov}(\\hat{\\beta}_3, \\hat{\\beta}_4) = 0{,}000008$ verilmiştir. $H_0: \\beta_3 = \\beta_4$ testi için <strong>$t_{\\text{hes}}$</strong> kaçtır?',
@@ -363,9 +450,9 @@
         id: 'b06-dy1',
         onerme: '“Tahmin edilen katsayının standart sapması (standart hatası) ile bu katsayının güven aralığının genişliği arasında negatif ilişki vardır.” (2020–2021 Güz Final Sınavı, Soru 5b)',
         dogru: false,
-        aciklama: '<strong>Yanlış.</strong> Güven aralığı $\\hat{\\beta}_j \\pm t_{\\alpha/2; n-k} \\cdot \\text{se}(\\hat{\\beta}_j)$ olup aralığın toplam genişliği $2 \\cdot t_{\\alpha/2; n-k} \\cdot \\text{se}(\\hat{\\beta}_j)$\'dir. Dolayısıyla standart hata arttıkça güven aralığı <strong>genişler</strong> (aralarında <strong>pozitif</strong> ilişki vardır).'
+        aciklama: '<strong>Yanlış.</strong> Güven aralığı $\\hat{\\beta}_j \\pm t_{\\alpha/2; n-k} \\cdot \\text{se}(\\hat{\\beta}_j)$ olup aralığın toplam genişliği $2 \\cdot t_{\\alpha/2; n-k} \\cdot \\text{se}(\\hat{\\beta}_j)$’dir. Dolayısıyla standart hata arttıkça güven aralığı <strong>genişler</strong> (aralarında <strong>pozitif</strong> ilişki vardır).'
       }
     ],
-    ozetDonus: 'Tekil katsayı, katsayı toplamı veya iki katsayının eşitliği gibi tek bir doğrusal kısıt içeren her iddiada $t_{\\text{hes}}$ hesaplanır ve $sd = n - k$ ile tablo eşiği karşılaştırılır. Hesaplanan $t$ ret bölgesine düştüğünde örnekleme tesadüfü ihtimali $\\alpha$\'dan küçük olduğundan $H_0$ reddedilir.'
+    ozetDonus: 'Tekil katsayı, katsayı toplamı veya iki katsayının eşitliği gibi tek bir doğrusal kısıt içeren her iddiada $t_{\\text{hes}}$ hesaplanır ve $sd = n - k$ ile tablo eşiği karşılaştırılır. Hesaplanan $t$ ret bölgesine düştüğünde örnekleme tesadüfü ihtimali $\\alpha$’dan küçük olduğundan $H_0$ reddedilir.'
   };
 })(window);
