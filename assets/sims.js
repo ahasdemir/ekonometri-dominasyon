@@ -832,8 +832,8 @@
       '<div class="sim-ust"><h3 class="sim-baslik">İnteraktif $F$ Testi: Kısıtlı–Kısıtlanmamış ve Bütünsel Anlamlılık</h3><span class="sim-etiket">Simülasyon</span></div>' +
       '<p class="gorev"><strong>Deneyin:</strong> Hazır örneklerden (Model 1–2 karşılaştırması veya 2020–21 Final 1. Soru) birini seçin ya da $R^2_{UR}, R^2_R, q, n, k$ değerlerini değiştirerek sağa çarpık $F$ dağılımındaki karar eşiklerini gözlemleyin.</p>' +
       '<div class="secim-dugmeler" id="s7-pre">' +
-        '<button type="button" class="secim-btn" data-p="m1m2">Model 1 vs 2 (s.38)</button>' +
-        '<button type="button" class="secim-btn" data-p="butunsel">Bütünsel (s.38)</button>' +
+        '<button type="button" class="secim-btn" data-p="m1m2">Model 1 vs 2</button>' +
+        '<button type="button" class="secim-btn" data-p="butunsel">Bütünsel Anlamlılık</button>' +
         '<button type="button" class="secim-btn" data-p="final20">2020–21 Final Q1</button>' +
         '<button type="button" class="secim-btn" data-p="zayif">Reddedilemeyen Örnek</button>' +
       '</div>' +
