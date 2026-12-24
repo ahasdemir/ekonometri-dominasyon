@@ -488,9 +488,51 @@ footer.site {
 footer.site .ic {
   max-width: 760px;
   margin: 0 auto;
-  padding: 16px 24px 28px;
+  padding: 18px 24px 30px;
 }
 footer.site p { margin: 0; }
+.alt-duzen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+.alt-metinler {
+  flex: 1 1 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.5;
+}
+.alt-issue a {
+  color: var(--baglanti);
+  text-underline-offset: 2px;
+}
+.alt-sosyal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.alt-ikon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--cizgi);
+  background: var(--yuzey);
+  color: var(--silik-metin);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.alt-ikon:hover {
+  color: var(--koyu);
+  border-color: var(--cerceve);
+  background: var(--notr);
+}
 
 /* Mobil Drawer */
 @media (max-width: 1099px) {
