@@ -65,7 +65,7 @@
         baslik: 'Çoklu modelleme, sistematik kısım ve hata terimi ($u_i$) ne taşır?',
         icerik:
           '<p>“Regresyon” (Türkçe karşılığı: <em>bağlanım</em>) terimini istatistiğe kazandıran Sir Francis Galton, çok uzun ya da çok kısa boylu anne-babaların çocuklarının ortalama boyunun toplum ortalamasına doğru çekildiğini (“sıradanlığa çekilme”) gözlemlemiştir. Modern ekonometride regresyon, bir bağımlı değişken $Y$’nin <strong>koşullu ortalama değerini</strong> açıklayıcı değişkenler $X$ cinsinden tahmin etmektir.</p>' +
-          '<p>Gerçek hayatta bir iktisadi sonuç (örneğin bir bireyin ücreti veya bir ülkenin büyümesi) nadiren tek bir etkene bağlıdır. Ders notlarımızdaki <em>sermaye türleri</em> örneğini düşünelim: bir toplumun ya da bireyin başarısı yalnızca <strong>fiziki sermayeye</strong> değil, aynı zamanda <strong>beşeri sermayeye</strong> (eğitim, sağlık, deneyim) ve <strong>sosyal sermayeye</strong> (güven, ilişkiler ağı, kurumlar) bağlıdır. Bu yüzden modelimizi birden fazla açıklayıcı değişkenle kurar ve iki parçaya ayırırız:</p>' +
+          '<p>Gerçek hayatta bir iktisadi sonuç (örneğin bir bireyin ücreti veya bir ülkenin büyümesi) nadiren tek bir etkene bağlıdır. İktisattaki <em>sermaye türleri</em> örneğini düşünelim: bir toplumun ya da bireyin başarısı yalnızca <strong>fiziki sermayeye</strong> değil, aynı zamanda <strong>beşeri sermayeye</strong> (eğitim, sağlık, deneyim) ve <strong>sosyal sermayeye</strong> (güven, ilişkiler ağı, kurumlar) bağlıdır. Bu yüzden modelimizi birden fazla açıklayıcı değişkenle kurar ve iki parçaya ayırırız:</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Sistematik ve Sistematik Olmayan Ayrıştırma</span>$$Y_i = \\underbrace{\\beta_1 + \\beta_2 X_{2i} + \\dots + \\beta_k X_{ki}}_{\\text{Sistematik Kısım } E(Y_i \\mid X_i)} + \\underbrace{u_i}_{\\text{Sistematik Olmayan (Hata) Terimi}}$$</div>' +
           '<p>Peki modeldeki <strong>hata terimi ($u_i$)</strong> tam olarak nedir? Hata terimi, “işlem hatası” demek değildir; bağımlı değişken $Y_i$’yi etkilediği hâlde modele açıkça yazmadığımız her şeyin toplandığı sepettir. Başlıca 5 kaynağı vardır:</p>' +
           '<ol>' +
@@ -173,7 +173,7 @@
       {
         baslik: 'Üç basit regresyon modeli (Model 1, Model 2, Model 3) ve tüm türetimleri',
         icerik:
-          '<p>Vize sınavlarında (örneğin <strong>2020–2021 Güz Arasınavı 2. Soru</strong> ve ders notlarının 6. ile 13. bölümleri) basit regresyonun üç özel biçiminin SEKK türetimleri sıklıkla sorulur. Ne zaman hangisi kullanılır?</p>' +
+          '<p>Vize sınavlarında (örneğin <strong>2020–2021 Güz Arasınavı 2. Soru</strong>) basit regresyonun üç özel biçiminin SEKK türetimleri sıklıkla sorulur. Ne zaman hangisi kullanılır?</p>' +
           '<ul>' +
             '<li><strong>Model 1 (Sabit terimli — standart):</strong> $X=0$ iken $Y$’nin sıfırdan farklı bir başlangıç değeri (örneğin gelir sıfırken otonom tüketim) olabiliyorsa kullanılır.</li>' +
             '<li><strong>Model 2 (Sabit terimsiz / Orijinden geçen):</strong> Teori gereği $X=0$ iken $Y$’nin kesinlikle $0$ olması gerekiyorsa (örneğin üretim sıfırken değişken maliyetin sıfır olması) sabit terim çıkarılır.</li>' +
@@ -186,7 +186,7 @@
           '</tbody></table></div>',
         turetimler: [
           {
-            baslik: 'Sınav İspatı (2020–2021 Vize Q2 & Notlar §6): Model 2 (Sabit terimsiz) için $\\hat{\\beta}_2 = \\frac{\\sum X_i Y_i}{\\sum X_i^2}$',
+            baslik: 'Sınav İspatı (2020–2021 Vize Q2): Model 2 (Sabit terimsiz) için $\\hat{\\beta}_2 = \\frac{\\sum X_i Y_i}{\\sum X_i^2}$',
             adimlar: [
               { islem: '$$S(\\hat{\\beta}_2) = \\min \\sum_{i=1}^n \\hat{u}_i^2 = \\sum_{i=1}^n (Y_i - \\hat{\\beta}_2 X_i)^2$$', gerekce: 'Model $Y_i = \\beta_2 X_i + u_i$ (bazı sorularda eğim $\\beta_1$ diye adlandırılabilir; harf fark etmez) için kalıntı $\\hat{u}_i = Y_i - \\hat{\\beta}_2 X_i$ yazılır.' },
               { islem: '$$\\frac{dS}{d\\hat{\\beta}_2} = -2 \\sum_{i=1}^n X_i (Y_i - \\hat{\\beta}_2 X_i) = 0$$', gerekce: 'Birinci derece koşulu (FOC): Her iki taraf $-2$’ye bölünür ve parantez açılır.' },
@@ -195,7 +195,7 @@
             sonuc: '$\\hat{\\beta}_2 = \\dfrac{\\sum X_i Y_i}{\\sum X_i^2}$. (İkinci türev $\\frac{d^2 S}{d\\hat{\\beta}_2^2} = 2\\sum X_i^2 > 0$ olduğu için bu nokta kesin minimumdur! Dikkat: Model 1’deki gibi ortalamadan sapmalar değil, doğrudan ham $X_i Y_i$ ve $X_i^2$ kullanılır.)'
           },
           {
-            baslik: 'Sınav İspatı (Notlar §6 & §13): Model 3 (Eğim terimi olmayan / Ortalama modeli) için $\\hat{\\beta}_1 = \\bar{Y}$',
+            baslik: 'Sınav İspatı: Model 3 (Eğim terimi olmayan / Ortalama modeli) için $\\hat{\\beta}_1 = \\bar{Y}$',
             adimlar: [
               { islem: '$$S(\\hat{\\beta}_1) = \\min \\sum_{i=1}^n \\hat{u}_i^2 = \\sum_{i=1}^n (Y_i - \\hat{\\beta}_1)^2$$', gerekce: 'Model $Y_i = \\beta_1 + u_i$ olduğundan her gözlem için tahmin $\\hat{Y}_i = \\hat{\\beta}_1$ ve kalıntı $\\hat{u}_i = Y_i - \\hat{\\beta}_1$ olur.' },
               { islem: '$$\\frac{dS}{d\\hat{\\beta}_1} = -2 \\sum_{i=1}^n (Y_i - \\hat{\\beta}_1) = 0 \\implies \\sum_{i=1}^n Y_i - \\sum_{i=1}^n \\hat{\\beta}_1 = 0$$', gerekce: 'FOC alınır, $-2$ ile sadeleştirilir ve toplam işaretleri dağıtılır.' },
@@ -217,7 +217,7 @@
           '<p>Modeli birden fazla açıklayıcı değişkenli <strong>çoklu doğrusal regresyon</strong> biçimine ($Y_i = \\beta_1 + \\beta_2 X_{2i} + \\dots + \\beta_k X_{ki} + u_i$) genişlettiğimizde de mantık hiç değişmez: amaç fonksiyonunun $k$ parametrenin her birine göre kısmi türevini sıfıra eşitleyerek $k$ bilinmeyenli $k$ tane <span class="k-ref" data-k="normal denklemler">normal denklem</span> elde ederiz.</p>',
         turetimler: [
           {
-            baslik: 'İspat 1 & İspat 2 (Notlar §7): Sabit terimli modelde $\\sum \\hat{u}_i = 0$ (FOC + İndirgemeli Yöntem)',
+            baslik: 'İspat 1 & İspat 2: Sabit terimli modelde $\\sum \\hat{u}_i = 0$ (FOC + İndirgemeli Yöntem)',
             adimlar: [
               { islem: '$$\\textbf{İspat 1 (FOC): } \\frac{\\partial}{\\partial \\hat{\\beta}_1} \\sum (Y_i - \\hat{\\beta}_1 - \\hat{\\beta}_2 X_i)^2 = -2\\sum (Y_i - \\hat{\\beta}_1 - \\hat{\\beta}_2 X_i) = 0$$', gerekce: 'Her iki tarafı $-2$’ye böldüğümüzde parantez içi doğrudan $\\hat{u}_i$ olduğundan $\\sum \\hat{u}_i = 0$ bir satırda ispatlanır!' },
               { islem: '$$\\textbf{İspat 2 (İndirgemeli): } \\hat{u}_i = Y_i - \\hat{\\beta}_1 - \\hat{\\beta}_2 X_i = Y_i - (\\bar{Y} - \\hat{\\beta}_2 \\bar{X}) - \\hat{\\beta}_2 X_i$$', gerekce: 'Alternatif (indirgemeli) yolda $\\hat{\\beta}_1 = \\bar{Y} - \\hat{\\beta}_2 \\bar{X}$ eşitliğini kalıntı tanımında yerine koyarız.' },
@@ -227,7 +227,7 @@
             sonuc: 'Her iki yolla da $\\sum_{i=1}^n \\hat{u}_i = 0$ ispatlanmıştır. (Kritik uyarı: Bu özellik yalnızca modelde sabit terim $\\beta_1$ varsa garanti edilir; Model 2’de $\\hat{\\beta}_1$ olmadığı için 1. FOC yoktur ve genelde $\\sum \\hat{u}_i \\neq 0$ olur!)'
           },
           {
-            baslik: 'Çoklu Regresyon Normal Denklemleri Türetimi (Notlar §8)',
+            baslik: 'Çoklu Regresyon Normal Denklemleri Türetimi',
             adimlar: [
               { islem: '$$\\mathcal{L} = \\min \\sum_{i=1}^n \\hat{u}_i^2 = \\sum_{i=1}^n (Y_i - \\hat{\\beta}_1 - \\hat{\\beta}_2 X_{2i} - \\hat{\\beta}_3 X_{3i} - \\dots - \\hat{\\beta}_k X_{ki})^2$$', gerekce: '$k$ parametreli çoklu doğrusal regresyonda (ÖRF) kalıntı kareler toplamı yazılır.' },
               { islem: '$$\\frac{\\partial \\mathcal{L}}{\\partial \\hat{\\beta}_1} = -2\\sum \\hat{u}_i = 0 \\implies \\sum \\hat{u}_i = 0$$', gerekce: 'Sabit terime göre birinci derece koşulu kalıntı toplamını sıfırlar.' },
@@ -240,7 +240,7 @@
       {
         baslik: 'İspatların alet çantası: Toplam ($\\sum$), Beklenen Değer ($E[\\cdot]$), Varyans ve Kovaryans',
         icerik:
-          '<p>Bundan sonraki tüm bölümlerde yapacağımız sapmasızlık, varyans ve OVB ispatları yalnızca birkaç temel işlemci kuralına dayanır. Ders notlarının 9. bölümünde vurgulandığı gibi büyük resmi şöyle tutun: <strong>anakütlede beklenen değer işlemcisi ($E[\\cdot]$)</strong>, <strong>örneklemde toplam işlemcisi ($\\sum$)</strong> kullanılır.</p>' +
+          '<p>Bundan sonraki tüm bölümlerde yapacağımız sapmasızlık, varyans ve OVB ispatları yalnızca birkaç temel işlemci kuralına dayanır. Büyük resmi şöyle tutabilirsiniz: <strong>anakütlede beklenen değer işlemcisi ($E[\\cdot]$)</strong>, <strong>örneklemde toplam işlemcisi ($\\sum$)</strong> kullanılır.</p>' +
           '<div class="tablo-kap"><table class="veri-tablo"><thead><tr><th>İşlemci</th><th>Doğrusal Kurallar ($a, b$ sabit)</th><th>Dikkat Edilecek Yasak!</th></tr></thead><tbody>' +
           '<tr><td><strong>Toplam ($\\sum$)</strong></td><td>$\\sum_{i=1}^n a = na$; $\\sum a X_i = a\\sum X_i$; $\\sum(aX_i + bY_i) = a\\sum X_i + b\\sum Y_i$</td><td>$\\sum(X_i Y_i) \\neq \\sum X_i \\cdot \\sum Y_i$ ve $\\sum(X_i/Y_i) \\neq \\sum X_i / \\sum Y_i$</td></tr>' +
           '<tr><td><strong>Beklenen Değer ($E$)</strong></td><td>$E(a) = a$; $E(aX) = aE(X)$; $E(aX + bY) = aE(X) + bE(Y)$</td><td>$E(XY) \\neq E(X)E(Y)$ (yalnızca bağımsızken eşittir!)</td></tr>' +
@@ -249,7 +249,7 @@
           '</tbody></table></div>',
         turetimler: [
           {
-            baslik: 'İspat (Notlar §9): $\\text{Var}(X) = E(X^2) - \\mu_X^2$ ve Sabitle Çarpımın Varyansı $\\text{Var}(aX) = a^2\\text{Var}(X)$',
+            baslik: 'Adım adım ispat: $\\text{Var}(X) = E(X^2) - \\mu_X^2$ ve Sabitle Çarpımın Varyansı $\\text{Var}(aX) = a^2\\text{Var}(X)$',
             adimlar: [
               { islem: '$$\\text{Var}(X) = E\\left[(X - \\mu_X)^2\\right] = E\\left[X^2 - 2\\mu_X X + \\mu_X^2\\right]$$', gerekce: 'Varyansın tanımı yazılır (ortalamadan sapmaların karesinin beklenen değeri) ve tam kare açılır.' },
               { islem: '$$= E(X^2) - 2\\mu_X E(X) + E(\\mu_X^2) = E(X^2) - 2\\mu_X^2 + \\mu_X^2$$', gerekce: 'Beklenen değerin doğrusallığı kullanılır; $\\mu_X = E(X)$ bir sabit olduğu için $E(\\mu_X^2) = \\mu_X^2$ ve $2\\mu_X$ dışarı çıkar.' },
@@ -361,7 +361,7 @@
         kutular: [
           {
             tip: 'sezgi',
-            baslik: 'Sözel Sezgi — Sabit Varyans Gerçekçi midir? (Dersteki Tartışma Sorusu)',
+            baslik: 'Sözel Sezgi — Sabit Varyans Gerçekçi midir?',
             metin: '<p>$\\text{Ücret} = \\beta_1 + \\beta_2 \\text{Eğitim} + u_i$ örneğini düşünelim. Sabit varyans $\\text{Var}(u \\mid \\text{Eğitim}=8) = \\text{Var}(u \\mid \\text{Eğitim}=12) = \\text{Var}(u \\mid \\text{Eğitim}=16) = \\sigma^2$ der. Gerçek hayatta ise ortaokul mezunlarının ücretleri dar bir bantta ($20\\text{–}30$ bin TL) toplanırken, üniversite mezunları arasında asgari ücretle çalışan da CEO maaşı alan da vardır; yani eğitim arttıkça varyans açılır (<em>değişen varyans / heteroskedastisite</em>). Bu yüzden sabit varyans yatay kesitte çoğu zaman idealize edilmiş bir varsayımdır ve ihlalinde sapmasızlık bozulmasa bile standart hataların düzeltilmesi gerekir.</p>'
           },
           {
@@ -372,7 +372,7 @@
         ],
         turetimler: [
           {
-            baslik: 'Cebirsel İspat (Notlar §10): Ters Nedensellik (Eşanlılık) ve Yanlış Fonksiyon Kalıbı İçselliği Nasıl Yaratır?',
+            baslik: 'Cebirsel İspat: Ters Nedensellik (Eşanlılık) ve Yanlış Fonksiyon Kalıbı İçselliği Nasıl Yaratır?',
             adimlar: [
               { islem: '$$\\textbf{1) Eşanlılık Sistemi: } \\begin{cases} Y_i = \\beta_1 + \\beta_2 X_i + u_i \\\\ X_i = \\alpha_1 + \\alpha_2 Y_i + v_i \\end{cases}$$', gerekce: 'İki yönlü nedensellik: $X$ (örn. gelir) $Y$’yi (örn. mutluluk) etkilerken, $Y$ de $X$’i etkilemektedir ($\\alpha_2 \\neq 0$).' },
               { islem: '$$X_i = \\alpha_1 + \\alpha_2(\\beta_1 + \\beta_2 X_i + u_i) + v_i \\implies (1 - \\alpha_2 \\beta_2)X_i = (\\alpha_1 + \\alpha_2\\beta_1) + \\alpha_2 u_i + v_i$$', gerekce: 'İlk denklemdeki $Y_i$ ifadesini ikinci denklemde yerine koyup $X_i$ terimlerini solda toplarız.' },
@@ -392,7 +392,7 @@
             '<li><strong>Varsayım 1–6 sağlanırsa $\\implies$ <span class="k-ref" data-k="BLUE">BLUE</span> (En İyi Doğrusal Sapmasız Tahminci):</strong> Sabit varyans (V5) ve otokorelasyonsuzluk (V6) da eklendiğinde SEKK, tüm doğrusal ve sapmasız tahmin ediciler arasında <strong>en küçük varyansa</strong> (en dar saçılıma) sahip rakipsiz tahminci olur.</li>' +
             '<li><strong>Varsayım 1–7 sağlanırsa $\\implies$ Kesin Hipotez Testleri:</strong> Hata terimleri normal dağıldığında (V7), $\\hat{\\beta}_j$ de normal dağılır ve küçük örneklemlerde dahi kesin $t$ ve $F$ testleri yapılabilir. <em>Unutmayın: BLUE için Varsayım 7 gerekmez!</em></li>' +
           '</ul>' +
-          '<p>Ders notlarının 11. ve 13. bölümlerinde vize için özellikle vurgulanan <strong>dört sapmasızlık ispatının tamamı</strong> aşağıda açılır–kapanır hâlde yer almaktadır. Hepsinde ortak olan kritik hamleyi fark edin: önce $\\hat{\\beta}$’yı gerçek anakütle modeli ($Y_i = \\dots + u_i$) cinsinden yaz, sonra beklenen değer al ve <strong>Varsayım 4 ($E(u_i \\mid X) = 0$)</strong> ile hata terimini sıfırla!</p>',
+          '<p>Sınavların en temel teorik soruları olan <strong>dört sapmasızlık ispatının tamamı</strong> aşağıda açılır–kapanır hâlde yer almaktadır. Hepsinde ortak olan kritik hamleyi fark edin: önce $\\hat{\\beta}$’yı gerçek anakütle modeli ($Y_i = \\dots + u_i$) cinsinden yaz, sonra beklenen değer al ve <strong>Varsayım 4 ($E(u_i \\mid X) = 0$)</strong> ile hata terimini sıfırla!</p>',
         turetimler: [
           {
             baslik: 'İspat 1 (Model 1 Eğim): SEKK Eğim Katsayısının Sapmasızlığı — $E(\\hat{\\beta}_2) = \\beta_2$',
@@ -405,7 +405,7 @@
             sonuc: '$E(\\hat{\\beta}_2) = \\beta_2$: Model 1’de SEKK eğim tahmincisi sapmasızdır!'
           },
           {
-            baslik: 'İspat 2 (Model 1 Sabit Terim — Notlar §11): SEKK Sabit Terim Tahmincisinin Sapmasızlığı — $E(\\hat{\\beta}_1) = \\beta_1$',
+            baslik: 'İspat 2 (Model 1 Sabit Terim): SEKK Sabit Terim Tahmincisinin Sapmasızlığı — $E(\\hat{\\beta}_1) = \\beta_1$',
             adimlar: [
               { islem: '$$Y_i = \\beta_1 + \\beta_2 X_i + u_i \\implies \\bar{Y} = \\beta_1 + \\beta_2 \\bar{X} + \\bar{u}$$', gerekce: 'Anakütle modelinin tüm gözlemler üzerinden örneklem ortalaması alınır ($\\bar{u} = \\frac{1}{n}\\sum u_i$).' },
               { islem: '$$\\hat{\\beta}_1 = \\bar{Y} - \\hat{\\beta}_2 \\bar{X} = (\\beta_1 + \\beta_2 \\bar{X} + \\bar{u}) - \\hat{\\beta}_2 \\bar{X}$$', gerekce: 'SEKK sabit terim formülünde $\\bar{Y}$ yerine yukarıdaki anakütle ortalaması yerleştirilir.' },
@@ -416,7 +416,7 @@
             sonuc: '$E(\\hat{\\beta}_1) = \\beta_1$: Sabit terim tahmincisi $\\hat{\\beta}_1$ de sapmasızdır!'
           },
           {
-            baslik: 'İspat 3 (Model 2 Sabit Terimsiz — Notlar §11 & §13): $Y_i = \\beta_2 X_i + u_i$ Modelinde $E(\\hat{\\beta}_2) = \\beta_2$',
+            baslik: 'İspat 3 (Model 2 Sabit Terimsiz): $Y_i = \\beta_2 X_i + u_i$ Modelinde $E(\\hat{\\beta}_2) = \\beta_2$',
             adimlar: [
               { islem: '$$\\hat{\\beta}_2 = \\frac{\\sum X_i Y_i}{\\sum X_i^2}$$', gerekce: 'Bölüm 02’de türettiğimiz Model 2 SEKK eğim tahmincisi yazılır.' },
               { islem: '$$\\hat{\\beta}_2 = \\frac{\\sum X_i (\\beta_2 X_i + u_i)}{\\sum X_i^2} = \\frac{\\beta_2 \\sum X_i^2 + \\sum X_i u_i}{\\sum X_i^2} = \\beta_2 + \\frac{\\sum X_i u_i}{\\sum X_i^2}$$', gerekce: 'Gerçek model $Y_i = \\beta_2 X_i + u_i$ yerine konur ve kesir iki parçaya ayrılır.' },
@@ -425,7 +425,7 @@
             sonuc: '$E(\\hat{\\beta}_2) = \\beta_2$: Gerçek anakütle doğrusu gerçekten orijinden geçiyorsa, Model 2 tahmincisi de sapmasızdır.'
           },
           {
-            baslik: 'İspat 4 (Model 3 Yalnız Sabit — Notlar §11): $Y_i = \\beta_1 + u_i$ Modelinde $E(\\hat{\\beta}_1) = \\beta_1$',
+            baslik: 'İspat 4 (Model 3 Yalnız Sabit): $Y_i = \\beta_1 + u_i$ Modelinde $E(\\hat{\\beta}_1) = \\beta_1$',
             adimlar: [
               { islem: '$$\\hat{\\beta}_1 = \\bar{Y} = \\frac{\\sum_{i=1}^n Y_i}{n}$$', gerekce: 'Model 3 için SEKK tahmincisi örneklem ortalaması $\\bar{Y}$’dir.' },
               { islem: '$$\\hat{\\beta}_1 = \\frac{\\sum_{i=1}^n (\\beta_1 + u_i)}{n} = \\frac{n\\beta_1 + \\sum u_i}{n} = \\beta_1 + \\bar{u}$$', gerekce: 'Gerçek model $Y_i = \\beta_1 + u_i$ yerine konur ve toplam bölünür.' },

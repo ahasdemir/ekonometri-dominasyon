@@ -661,7 +661,7 @@
         '</tbody></table></div>' +
       '</section>' +
 
-      '<section class="bolum"><h2>3. Hipotez Testleri Karşılaştırma Haritası (10. Hafta PDF)</h2>' +
+      '<section class="bolum"><h2>3. Hipotez Testleri Karşılaştırma Haritası</h2>' +
         '<div class="tablo-kap"><table class="veri-tablo"><thead><tr><th>Test Türü</th><th>Sıfır Hipotezi ($H_0$)</th><th>Test İstatistiği</th><th>Kritik Değer</th></tr></thead><tbody>' +
         '<tr><td>Tekil katsayı</td><td>$\\beta_j = a$</td><td>$\\dfrac{\\hat{\\beta}_j - a}{\\text{se}(\\hat{\\beta}_j)}$</td><td>$\\pm t_{\\alpha/2;\\, n-k}$ (parmak: $\\pm 2$)</td></tr>' +
         '<tr><td>Katsayı bileşimi</td><td>$\\beta_2 + \\beta_3 = 1$</td><td>$\\dfrac{\\hat{\\beta}_2 + \\hat{\\beta}_3 - 1}{\\sqrt{\\text{Var}(\\hat{\\beta}_2)+\\text{Var}(\\hat{\\beta}_3)+2\\text{Cov}}}$</td><td>$\\pm t_{\\alpha/2;\\, n-k}$</td></tr>' +

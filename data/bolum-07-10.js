@@ -35,7 +35,7 @@
           '<p><strong>Karar kuralı:</strong> $F$ istatistiği karelerin oranı olduğundan asla negatif olmaz; test daima <strong>sağ kuyruklu (tek taraflı)</strong> yapılır. $F_{\\text{hes}} > F_{\\alpha;\\, q,\\, n-k}$ ise kısıt koymak modeli ciddi biçimde bozmuş demektir $\\implies$ <strong>$H_0$ reddedilir</strong> (değişkenler birlikte anlamlıdır).</p>',
         turetimler: [
           {
-            baslik: 'Adım adım ispat (Notlar §18.6–18.7): $KKT$ Biçiminden $R^2$ Biçimine ve Bütünsel $F$ Formülüne Geçiş',
+            baslik: 'Adım adım ispat: $KKT$ Biçiminden $R^2$ Biçimine ve Bütünsel $F$ Formülüne Geçiş',
             adimlar: [
               { islem: '$$R^2 = 1 - \\frac{KKT}{TKT} \\implies KKT = TKT \\cdot (1 - R^2)$$', gerekce: 'Bölüm 04’teki $R^2$ tanımından $KKT$ çekilir. Kritik nokta: Her iki modelin ($UR$ ve $R$) bağımlı değişkeni $Y_i$ aynı olduğu için $TKT$ iki modelde de birebir aynıdır!' },
               { islem: '$$KKT_R - KKT_{UR} = TKT(1 - R^2_R) - TKT(1 - R^2_{UR}) = TKT(R^2_{UR} - R^2_R)$$', gerekce: 'Hem kısıtlanmış hem kısıtlanmamış modelin $KKT$ değerleri $TKT$ cinsinden yazılıp çıkarılır.' },
@@ -47,9 +47,9 @@
         ],
         kutular: [
           {
-            tip: 'duzeltme',
-            baslik: 'Notlardaki 3 Önemli Düzeltme (10. Hafta s. 5 ve s. 38)',
-            metin: '<ol><li>Kısıtlanmış modelin kısaltması $R^2_{OR}$ değil, <strong>$R^2_R$</strong> ve <strong>$KKT_R$</strong>’dir (<em>Restricted</em>).</li><li>$KKT$’nin açılımı “Kalıntı Kareler Katsayısı” değil, <strong>Kalıntı Kareler Toplamı</strong>dır.</li><li>s. 38’deki Model 1 vs. Model 2 ($R^2_{UR}=0{,}38, R^2_R=0{,}35, q=2, n=1200, k=5$) örneğinde notta $28{,}3$ yazılmış; doğru bölme sonucu $\\frac{(0{,}38-0{,}35)/2}{(1-0{,}38)/1195} = \\frac{0{,}015}{0{,}0005188} \\approx \\mathbf{28{,}91}$’dir ($> 3{,}00$, $H_0$ reddedilir).</li></ol>'
+            tip: 'cozum',
+            baslik: 'Çözümlü Uygulama: Model 1 ($UR$) vs. Model 2 ($R$) Çoklu Kısıt $F$ Testi',
+            metin: '<p>Ücret denkleminde $n = 1200$, $k = 5$ için kısıtlanmamış modelde $R^2_{UR} = 0{,}38$; deneyim ve kıdem birlikte çıkarıldığında ($H_0: \\beta_3 = \\beta_4 = 0$, $q = 2$) kısıtlanmış modelde $R^2_R = 0{,}35$ elde edilmiştir:</p><ol><li><strong>0. Aşama:</strong> $H_0: \\beta_3 = \\beta_4 = 0$, $H_1: H_0$ doğru değil.</li><li><strong>1. Aşama:</strong> $F_{\\text{hes}} = \\dfrac{(0{,}38 - 0{,}35) / 2}{(1 - 0{,}38) / (1200 - 5)} = \\dfrac{0{,}015}{0{,}0005188} \\approx \\mathbf{28{,}91}$.</li><li><strong>2–3. Aşama:</strong> Tablo değeri $F_{0{,}05;\\,2,\\,1195} \\approx 3{,}00$. $28{,}91 > 3{,}00$ olduğundan <strong>$H_0$ reddedilir</strong>: deneyim ve kıdem birlikte ücreti istatistiksel olarak anlamlı biçimde etkilemektedir.</li></ol>'
           }
         ],
         simulasyon: 'sim-f-test'
@@ -59,7 +59,7 @@
         icerik:
           '<p><strong><span class="k-ref" data-k="bütünsel anlamlılık">Bütünsel Anlamlılık Testi</span></strong>, bir regresyon çıktısına baktığımızda sorduğumuz ilk büyük sorudur: <em>“Kurduğum model tamamen çöp mü, yoksa en azından bir açıklayıcı değişken $Y$’yi gerçekten açıklıyor mu?”</em> Bu testte sabit terim dışındaki <em>tüm eğim katsayılarının</em> aynı anda sıfır olduğu sınanır ($H_0: \\beta_2 = \\beta_3 = \\dots = \\beta_k = 0$, $q = k - 1$).</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Bütünsel Anlamlılık $F$ İstatistiği</span>$$F_{\\text{hes}} = \\frac{R^2 / (k - 1)}{(1 - R^2) / (n - k)}, \\qquad \\text{Tablo değeri: } F_{\\alpha;\\; k-1,\\; n-k}$$</div>' +
-          '<p><strong>Polinom Modellerde (Notlar §22.1–22.4, s. 39–42) Hangi Test Seçilir?</strong> Sınavda bu kısım çok sevilir; tek bakacağınız şey <strong>kısıt sayısı $q$</strong>’dur:</p>' +
+          '<p><strong>Polinom Modellerde Hangi Test Seçilir?</strong> Sınavda bu kısım çok sevilir; tek bakacağınız şey <strong>kısıt sayısı $q$</strong>’dur:</p>' +
           '<ul><li>Ücret–yaş ilişkisi <strong>1. derece (doğrusal) mi, 2. derece (karesel) mi?</strong> ($\\text{Ücret} = \\beta_1 + \\beta_2 \\text{Yaş} + \\beta_3 \\text{Yaş}^2 + u_i$) $\\implies$ Yalnızca $\\text{Yaş}^2$ terimi sınanır: <strong>tek kısıt</strong> ($H_0: \\beta_3 = 0$) $\\implies$ <strong>$t$ testi yeterlidir!</strong></li>' +
           '<li>Ücret–yaş ilişkisi <strong>1. derece mi, 4. derece mi?</strong> $\\implies$ $\\text{Yaş}^2, \\text{Yaş}^3, \\text{Yaş}^4$ birlikte sınanır: <strong>3 kısıt</strong> ($H_0: \\beta_3 = \\beta_4 = \\beta_5 = 0, q=3$) $\\implies$ <strong>$F$ testi gerekir!</strong></li>' +
           '<li>$\\text{Ücret} = \\beta_1 + \\beta_2 \\text{Eğitim} + \\beta_3 \\text{Deneyim} + \\beta_4 \\text{Yaş} + \\beta_5 \\text{Yaş}^2 + \\beta_6 \\text{Yaş}^3 + u_i$ modelinde <strong>“yaşın ücret üzerinde herhangi bir etkisi var mı?”</strong> $\\implies$ Yaşın geçtiği tüm terimler aynı anda sıfırlanır: $H_0: \\beta_4 = \\beta_5 = \\beta_6 = 0$ ($q=3, k=6$) $\\implies$ <strong>$F$ testi gerekir!</strong> (Kısıtlanmış model: $\\text{Ücret} = \\beta_1 + \\beta_2 \\text{Eğitim} + \\beta_3 \\text{Deneyim} + u_i$.)</li></ul>'
@@ -151,16 +151,16 @@
         icerik:
           '<p>Eğitim yılı, yaş ve deneyim sayısal olarak ölçülebilen <em>nicel</em> değişkenlerdir. Oysa iktisatta cinsiyet, engellilik, medeni durum, yaşanılan şehir, yaş grubu (genç 18–34, orta yaş 35–59, yaşlı 60+) veya öğrencinin kullandığı yapay zekâ aracı gibi <em>nitel (kategorik)</em> özellikler de sonucu belirler. Bunlara keyfi olarak “Ankara=1, İstanbul=2, İzmir=3” sayısı veremeyiz (çünkü İzmir, Ankara’nın 3 katı değildir!). Bunun yerine her kategori için yalnızca <strong>$1$ (özelliğe sahip)</strong> ve <strong>$0$ (sahip değil)</strong> değerlerini alan bir <span class="k-ref" data-k="kukla değişken">kukla (gölge / dummy) değişken</span> tanımlarız.</p>' +
           '<p><strong>Geometrik olarak ne yapar?</strong> Modele eklenen bir kukla değişken, iki grup için regresyon doğrusunun <strong>eğimini değiştirmez, yalnızca dikey kesişimini (sabit terimini) paralel biçimde aşağı veya yukarı kaydırır</strong>. Sabit terim $\\beta_1$ her zaman tüm kuklaların sıfır olduğu <strong><span class="k-ref" data-k="referans grup">referans (baz) grubun</span></strong> ortalamasını verir; her kukla katsayısı ise o grubun referans gruba kıyasla <em>farkını</em> ölçer.</p>' +
-          '<p><strong>İki gruplu örnek (s. 43):</strong> $\\text{Ücret}_i = 31.500 - 6.200\\,D_{\\text{Engelli},i}$ ($D=1$ engelli ise, $0$ değilse):</p>' +
+          '<p><strong>İki gruplu örnek:</strong> $\\text{Ücret}_i = 31.500 - 6.200\\,D_{\\text{Engelli},i}$ ($D=1$ engelli ise, $0$ değilse):</p>' +
           '<ul><li>Engelli olmayanlar (referans grup, $D=0$): $E(Y \\mid D=0) = \\beta_1 = 31.500\\text{ TL}$.</li>' +
           '<li>Engelli bireyler ($D=1$): $E(Y \\mid D=1) = \\beta_1 + \\beta_2 = 31.500 - 6.200 = 25.300\\text{ TL}$.</li>' +
           '<li>İki grup arasındaki fark: $\\beta_2 = -6.200\\text{ TL}$ (engelli bireyler ortalama $6.200$ TL daha az kazanmaktadır).</li></ul>' +
-          '<p><strong>Üç kategorili örnek (Ankara, İstanbul, İzmir — s. 45–47):</strong> Ankara ($D_1$) referans seçilip dışarıda bırakılır; $D_2$ (İstanbul) ve $D_3$ (İzmir) modele eklenir:</p>' +
+          '<p><strong>Üç kategorili örnek (Ankara, İstanbul, İzmir):</strong> Ankara ($D_1$) referans seçilip dışarıda bırakılır; $D_2$ (İstanbul) ve $D_3$ (İzmir) modele eklenir:</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Sabit Terimli Model ($m-1$ kukla) vs. Sabit Terimsiz Model ($m$ kukla)</span>$$\\text{Model 1: } \\text{Ücret}_i = \\beta_1 + \\beta_2 D_{2i} + \\beta_3 D_{3i} + u_i \\qquad \\Longleftrightarrow \\qquad \\text{Model 2: } \\text{Ücret}_i = \\alpha_1 D_{1i} + \\alpha_2 D_{2i} + \\alpha_3 D_{3i} + u_i$$</div>' +
           '<p><strong>Referans grup seçimi neyi değiştirir?</strong> Örneğin 38 OECD ülkesini karşılaştırıyorsanız kıyaslama kolaylığı için ABD’yi referans seçmek yorumu netleştirir. Referans grubu değiştirmek, grupların tahmin edilen ortalamalarını ($\\hat{Y}$) ve $R^2$’yi <strong>hiç değiştirmez</strong>; yalnızca katsayıların “kime göre fark” ifade ettiğini değiştirir.</p>',
         turetimler: [
           {
-            baslik: 'Sınav İspatı (Notlar §23.5 & §24.1, s. 47–48): Sabit Terimli ve Sabit Terimsiz Modellerin Parametre İlişkisi ve Kukla Tuzağı',
+            baslik: 'Sınav İspatı: Sabit Terimli ve Sabit Terimsiz Modellerin Parametre İlişkisi ve Kukla Tuzağı',
             adimlar: [
               { islem: '$$\\text{Model 1: } E(Y\\mid\\text{Ank})=\\beta_1, \\quad E(Y\\mid\\text{İst})=\\beta_1+\\beta_2, \\quad E(Y\\mid\\text{İzm})=\\beta_1+\\beta_3$$', gerekce: 'Sabit terimli modelde Ankara ($D_2=0, D_3=0$), İstanbul ($D_2=1, D_3=0$) ve İzmir ($D_2=0, D_3=1$) için koşullu beklenen değerler yazılır.' },
               { islem: '$$\\text{Model 2: } E(Y\\mid\\text{Ank})=\\alpha_1, \\quad E(Y\\mid\\text{İst})=\\alpha_2, \\quad E(Y\\mid\\text{İzm})=\\alpha_3$$', gerekce: 'Sabit terimsiz modelde her grubun kendi kuklası ($D_1, D_2, D_3$) olduğundan her katsayı doğrudan o grubun kendi ortalamasını verir.' },
@@ -173,7 +173,7 @@
         kutular: [
           {
             tip: 'cozum',
-            baslik: 'Dersteki Sınav Tipi Soru (s. 48): Claude, ChatGPT ve Gemini Kullanımı',
+            baslik: 'Sınav Tipi Uygulama: Claude, ChatGPT ve Gemini Kullanımı',
             metin: '<p>Her öğrencinin yalnızca Claude ($D_1$), ChatGPT ($D_2$) veya Gemini ($D_3$) kullandığı 3 grupta <strong>Gemini referans</strong> seçilsin:</p>' +
               '<ul><li><strong>Model 1 (Sabit terimli):</strong> $\\text{Başarı}_i = \\beta_1 + \\beta_2 D_{1i} + \\beta_3 D_{2i} + u_i$</li>' +
               '<li><strong>Model 2 (Sabit terimsiz):</strong> $\\text{Başarı}_i = \\alpha_1 D_{1i} + \\alpha_2 D_{2i} + \\alpha_3 D_{3i} + u_i$</li>' +
@@ -181,8 +181,8 @@
               '<li><strong>Parametre ilişkisi ispatı:</strong> $\\beta_1 = \\alpha_3$ (Gemini ortalaması), $\\beta_1 + \\beta_2 = \\alpha_1 \\implies \\beta_2 = \\alpha_1 - \\alpha_3$ (Claude − Gemini), $\\beta_1 + \\beta_3 = \\alpha_2 \\implies \\beta_3 = \\alpha_2 - \\alpha_3$ (ChatGPT − Gemini).</li></ul>'
           },
           {
-            tip: 'duzeltme',
-            baslik: 'Kukla Değişkenlerde 4 Hipotez Testi (s. 45–47)',
+            tip: 'ek',
+            baslik: 'Kukla Değişkenlerde 4 Temel Hipotez Testi',
             metin: '<ul><li>Ankara ile İstanbul arasında ücret farkı var mı? $\\implies H_0: \\beta_2 = 0$ (<strong>$t$ testi</strong>)</li>' +
               '<li>Ankara ile İzmir arasında ücret farkı var mı? $\\implies H_0: \\beta_3 = 0$ (<strong>$t$ testi</strong>)</li>' +
               '<li>İstanbul ile İzmir arasında ücret farkı var mı? $\\implies H_0: \\beta_2 = \\beta_3$ (<strong>$t$ testi</strong>, paydada $-2\\text{Cov}$)</li>' +
@@ -254,13 +254,13 @@
       {
         baslik: 'Dışlanmış değişken sorunu: Sözel sezgi ve sapma formülünün türetimi',
         icerik:
-          '<p>Ekonometrik araştırmalarda karşımıza üç tür değişken çıkar (Notlar §24.1): (1) <strong>gözlemlenebilenler</strong> (yaş, cinsiyet, eğitim yılı, gelir), (2) <strong>gözlemlenebilen ama ölçülmesi zor olanlar</strong> (kültür, dil becerisi, sosyal ağ) ve (3) <strong>gözlemlenemeyenler</strong> (doğuştan gelen IQ/yetenek, hırs, kişilik özellikleri). Üçüncü gruptaki bir değişkeni veri setimiz olmadığı için modele koyamadığımızda ne olur?</p>' +
+          '<p>Ekonometrik araştırmalarda karşımıza üç tür değişken çıkar: (1) <strong>gözlemlenebilenler</strong> (yaş, cinsiyet, eğitim yılı, gelir), (2) <strong>gözlemlenebilen ama ölçülmesi zor olanlar</strong> (kültür, dil becerisi, sosyal ağ) ve (3) <strong>gözlemlenemeyenler</strong> (doğuştan gelen IQ/yetenek, hırs, kişilik özellikleri). Üçüncü gruptaki bir değişkeni veri setimiz olmadığı için modele koyamadığımızda ne olur?</p>' +
           '<p><strong>“Ödülü veya suçu üstlenme” sezgisi:</strong> Yetenekli insanlar hem daha çok eğitim alır hem de aynı eğitim düzeyinde daha yüksek maaş kazanır. Biz modele yalnızca <em>Eğitim</em>’i koyup <em>Yetenek</em>’i dışarıda bırakırsak, SEKK algoritması yetenekten kaynaklanan ekstra maaşı göremez; onun tamamını yetenekle birlikte hareket eden <strong>Eğitim’in başarısıymış gibi</strong> $\\hat{\\beta}_2$’nin üzerine yazar! İşte buna <span class="k-ref" data-k="dışlanmış değişken sapması">dışlanmış değişken sapması (OVB)</span> denir.</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Doğru Model vs. Tahmin Edilen Eksik (Yanlış) Model</span>$$\\text{Doğru Model: } Y_i = \\beta_1 + \\beta_2 X_{2i} + \\beta_3 X_{3i} + u_i$$ $$\\text{Tahmin Edilen (Yanlış) Model: } Y_i = \\beta_1 + \\beta_2 X_{2i} + v_i \\qquad (v_i = \\beta_3 X_{3i} + u_i)$$</div>' +
           '<p>Eğer $X_3$ ile $X_2$ ilişkiliyse $E(v_i \\mid X_{2i}) = \\beta_3 E(X_{3i} \\mid X_{2i}) \\neq 0$ olur; yani KDRM 4. varsayımı (dışsallık) bozulur ve $\\hat{\\beta}_2$ gerçek $\\beta_2$’den şu tam miktar kadar sapar:</p>' +
           '<div class="formul-kutu"><span class="formul-etiket">Dışlanmış Değişken Sapması (OVB) Formülü</span>$$E(\\hat{\\beta}_2) = \\beta_2 + \\underbrace{\\beta_3 \\cdot \\frac{\\text{Cov}(X_2, X_3)}{\\text{Var}(X_2)}}_{\\text{Sapma (Bias)}} = \\beta_2 + \\beta_3 \\cdot \\hat{a}_2$$</div>',
         turetim: {
-          baslik: 'Sınav İspatı (Notlar §24.1, s. 48–49 &amp; 2020–21 Final Q3): OVB Formülünün Tam Türetilmesi',
+          baslik: 'Sınav İspatı (2020–21 Final Q3): OVB Formülünün Tam Türetilmesi',
           adimlar: [
             { islem: '$$\\hat{\\beta}_2 = \\frac{\\sum (X_{2i} - \\bar{X}_2) Y_i}{\\sum (X_{2i} - \\bar{X}_2)^2}$$', gerekce: 'Yanlış (eksik) model $Y_i = \\beta_1 + \\beta_2 X_{2i} + v_i$ için SEKK eğim tahmincisi yazılır.' },
             { islem: '$$\\hat{\\beta}_2 = \\frac{\\sum (X_{2i} - \\bar{X}_2)(\\beta_1 + \\beta_2 X_{2i} + \\beta_3 X_{3i} + u_i)}{\\sum (X_{2i} - \\bar{X}_2)^2}$$', gerekce: '$Y_i$ yerine gerçek (doğru) anakütle modeli yerleştirilir.' },
@@ -272,15 +272,15 @@
         },
         kutular: [
           {
-            tip: 'duzeltme',
-            baslik: 'Notlardaki İki Önemli Düzeltme (s. 48–49 PDF)',
-            metin: '<ol><li>48. ve 49. sayfalarda sapma terimi $E(\\hat{\\beta}_2) = \\beta_2 + \\beta_3 \\cdot \\text{Cov}(X_2, X_3)$ şeklinde yazılmış; paydadaki <strong>$\\text{Var}(X_2)$</strong> unutulmuştur. $\\text{Var}(X_2) > 0$ olduğu için sapmanın <em>işareti</em> değişmez, ama tam formülde paydada $\\text{Var}(X_2)$ mutlaka bulunmalıdır!</li><li>48. sayfada açılımın sağ tarafındaki gerçek parametre $\\beta_2$ üzerine yanlışlıkla şapka konulmuştur; doğrusu şapkasız $\\beta_2$’dir.</li></ol>'
+            tip: 'ek',
+            baslik: 'Formülü Okurken Dikkat: Paydadaki $\\text{Var}(X_2)$ Neden Önemlidir?',
+            metin: '<p>Sapmanın <strong>tam büyüklüğü</strong> $\\beta_3 \\cdot \\frac{\\text{Cov}(X_2, X_3)}{\\text{Var}(X_2)}$ olup paydada mutlaka $\\text{Var}(X_2)$ yer alır (bu oran $X_3$’ün $X_2$ üzerine regresyonunun eğimidir). Paydadaki $\\text{Var}(X_2)$ her zaman pozitif ($> 0$) olduğundan sapmanın yalnızca <em>yönünü (işaretini)</em> belirlerken $\\beta_3 \\cdot \\text{Cov}(X_2, X_3)$ çarpımının işaretine bakmak yeterlidir.</p>'
           }
         ],
         simulasyon: 'sim-ovb'
       },
       {
-        baslik: 'Sapmanın yönü (2×2 İşaret Tablosu) ve ders notlarındaki iktisadi uygulamalar',
+        baslik: 'Sapmanın yönü (2×2 İşaret Tablosu) ve iktisadi uygulamalar',
         icerik:
           '<p>Paydadaki $\\text{Var}(X_2) > 0$ daima pozitif olduğundan sapmanın <strong>yönünü (işaretini)</strong> belirlemek için yalnızca iki işareti çarpmanız yeterlidir: (1) dışlanan $X_3$’ün $Y$’ye etkisi ($\\beta_3$) ve (2) dışlanan $X_3$ ile modeldeki $X_2$’nin ilişkisi ($\\text{Cov}(X_2, X_3)$):</p>' +
           '<div class="tablo-kap"><table class="veri-tablo"><thead><tr><th>Dışlanan $X_3$’ün $Y$’ye Etkisi ($\\beta_3$)</th><th>$X_2$ ile $X_3$ İlişkisi: $\\text{Cov}(X_2, X_3)$</th><th>Sapmanın Yönü</th><th>Yorum</th></tr></thead><tbody>' +
@@ -293,7 +293,7 @@
         kutular: [
           {
             tip: 'cozum',
-            baslik: 'Dersteki İki Klasik İktisadi Uygulama (Notlar §24.2, s. 49 &amp; 2020–21 Final Q3)',
+            baslik: 'İki Klasik İktisadi Uygulama (Eğitim–Yetenek &amp; Ekonomik Büyüme)',
             metin: '<ul>' +
               '<li><strong>Örnek 1 — Beceri/Ücret ve Eğitim:</strong> Doğru model $\\text{Ücret} = \\beta_1 + \\beta_2 \\text{Eğitim} + \\beta_3 \\text{Yetenek} + u_i$ iken <em>Yetenek</em> dışlanır. Yetenek ücreti artırır ($\\beta_3 > 0$) ve yetenekli bireyler daha uzun eğitim alır ($\\text{Cov}(\\text{Eğitim}, \\text{Yetenek}) > 0$). Çarpım $(+)(+) = +$ olduğundan <strong>pozitif (yukarı yönlü) sapma</strong> oluşur: eğitimin getirisi gerçekte olduğundan daha yüksek tahmin edilir!</li>' +
               '<li><strong>Örnek 2 — Ekonomik Büyüme ve Yabancı Yatırım:</strong> $\\text{Ekonomik Büyüme} = \\beta_1 + \\beta_2 \\text{Yabancı Yatırım} + \\beta_3 \\text{Kamu Yatırımları} + u_i$ modelinde <em>Kamu Yatırımları</em> (veya beşeri sermaye / bütçe açığı) dışlanırsa $\\hat{\\beta}_2$’deki sapma, kamu yatırımlarının büyümeye etkisi ($\\beta_3$) ile yabancı yatırım–kamu yatırımı korelasyonunun çarpımı yönündedir. Kamu yatırımları büyümeyi artırıyor ($+$) ve altyapı sağladığı için yabancı yatırımı çekiyorsa ($+$), yabancı yatırımın büyümeye etkisi olduğundan yüksek tahmin edilir!</li>' +
@@ -375,11 +375,11 @@
       },
       {
         baslik: 'Çıkmış Sınav Çözümleri: 2020–2021 Güz Arasınav & Final Arşivi',
-        icerik: '<p>Google Drive arşivindeki gerçek <strong>EKON 303 2020–2021 Güz Arasınav</strong> ve <strong>Final Sınavı</strong> sorularının tam aşamalı çözümleri aşağıdadır (önce kendi çözümünüzü yapıp sonra açarak karşılaştırın):</p>',
+        icerik: '<p>Hacettepe Üniversitesi <strong>EKON 303 2020–2021 Güz Arasınav</strong> ve <strong>Final Sınavı</strong> sorularının tam aşamalı çözümleri aşağıdadır (önce kendi çözümünüzü yapıp sonra açarak karşılaştırın):</p>',
         kutular: [
           {
             tip: 'sezgi',
-            baslik: 'Sınav Kâğıdında Tam Puan Kontrol Listesi (Notlar §13)',
+            baslik: 'Sınav Kâğıdında Tam Puan Kontrol Listesi',
             metin: '<ol><li><strong>İspat sorusuysa:</strong> Hangi KDRM varsayımını hangi satırda kullandığınızı açıkça yazın (özellikle sapmasızlıkta <em>Varsayım 4: $E(u_i \\mid X)=0$</em>; varyansta <em>Varsayım 5 ve 6</em>).</li><li><strong>Hipotez testiyse:</strong> 0. Aşama ($H_0, H_1$), 1. Aşama ($t_{\\text{hes}}$ veya $F_{\\text{hes}}$), 2. Aşama (serbestlik dereceli tablo değeri), 3. Aşama (karar + 1 cümle iktisadi yorum) eksiksiz olsun.</li><li><strong>Çoklu kısıt $F$ testiyse:</strong> Alternatif hipotezi mutlaka $H_1: H_0\\text{ doğru değil}$ yazın.</li></ol>'
           }
         ],

@@ -8,7 +8,7 @@
       kod: 'EKO 303',
       ad: 'Ekonometriye Giriş I',
       altBaslik: 'Hacettepe Üniversitesi İktisat Bölümü · Etkileşimli Çalışma Rehberi',
-      kaynaklar: 'EKO 303 ders notları (s. 1–49), 10. Hafta Hipotez Testleri, Varyans & R² notları, Gujarati & Porter (Temel Ekonometri) ve 2020–2021 Vize & Final soruları'
+      kaynaklar: 'Hacettepe Üniversitesi EKO 303 müfredatı, Gujarati & Porter (Temel Ekonometri) ve çıkmış sınav soruları'
     },
 
     notasyon: [

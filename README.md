@@ -4,7 +4,7 @@
 
 **Canlı Adres:** [https://ekonometri-hacettepe.hasdemir.me/](https://ekonometri-hacettepe.hasdemir.me/)
 
-Hacettepe Üniversitesi **EKO 303 — Ekonometriye Giriş I** (Prof. Dr. Ali Berker / Gujarati & Porter) ders notları, defter PDF'leri, Gujarati slaytları ve 2020–2021 Vize–Final sınav soruları sentezlenerek hazırlanmış, `econ101.orhon.tr` pedagojisinden ve sakin tasarım dilinden ilham alan tamamen çevrimdışı (self-contained) interaktif çalışma platformu.
+Hacettepe Üniversitesi **EKO 303 — Ekonometriye Giriş I** müfredatı ve Gujarati & Porter (*Temel Ekonometri*) temel alınarak hazırlanmış, `econ101.orhon.tr` pedagojisinden ve sakin tasarım dilinden ilham alan tamamen çevrimdışı (self-contained) interaktif çalışma platformu.
 
 ## Hızlı Başlangıç
 
@@ -23,7 +23,7 @@ Ardından tarayıcıda `http://127.0.0.1:4173` adresini açın. Doğrudan `index
 | Bölüm | Konu | İnteraktif Simülasyon / Araç |
 |---|---|---|
 | **01** | Temel Kavramlar, ARF ve ÖRF | ARF vs. ÖRF Örnekleme Simülatörü |
-| **02** | Basit Doğrusal Regresyon, SEKK ve İşlemciler | SEKK Kalıntı Kareleri Oyun Alanı (5 defter gözlemi) |
+| **02** | Basit Doğrusal Regresyon, SEKK ve İşlemciler | SEKK Kalıntı Kareleri Oyun Alanı (5 örnek gözlem) |
 | **03** | KDRM Varsayımları ve Gauss–Markov (BLUE) | 4 Senaryolu KDRM Varsayım Laboratuvarı |
 | **04** | Tahminci Varyansı, Etkinlik, $R^2$ ve $\bar{R}^2$ | $\text{Var}(\hat{\beta}_2)$ ve $R^2$–$\bar{R}^2$ Yarışı |
 | **05** | Fonksiyon Kalıpları, Esneklik, Polinom & Cobb–Douglas | 5 Modelli Fonksiyon Kalıbı & Dönüm Noktası Keşifçisi |
@@ -36,8 +36,8 @@ Ardından tarayıcıda `http://127.0.0.1:4173` adresini açın. Doğrudan `index
 ## Öne Çıkan Özellikler
 
 - **Çevrimdışı Matematik (`KaTeX`)**: Tüm LaTeX ifadeleri tarayıcıda anında ve hatasız işlenir.
-- **Sözel Sezgi Kutuları ve Eksiksiz Ders Notu İspatları**: Model 1–2–3 SEKK türetimleri, $\sum\hat{u}_i=0$ (FOC + indirgemeli), çoklu normal denklemler, $\text{Var}(X)=E(X^2)-\mu_X^2$ ve $\text{Var}(aX)=a^2\text{Var}(X)$, eşanlılık içselliği, 4 sapmasızlık ispatı, $\text{Var}(\hat{\beta}_2)$, $TKT=AKT+KKT$, 4 fonksiyon kalıbı eğim/esneklik türetimleri, $\text{se}(\hat{\beta}_2\pm\hat{\beta}_3)$, $KKT\to R^2$ $F$-testi geçişi, kukla parametre ilişkisi & tuzağı ve OVB ispatlarının tamamı adım adım yer alır.
-- **Defter Düzeltme Kutuları**: Ders PDF'lerinde işaretlenmiş kritik düzeltmeler ($n-k$ vs $n-k-1$, OVB paydasında $\text{Var}(X_2)$, $H_1: H_0 \text{ doğru değil}$, $+2\text{Cov}$ vs $-2\text{Cov}$, Model 1 s. 35/38, `se` vs `sd`) ayrı uyarı kutularında vurgulanır.
+- **Sözel Sezgi Kutuları ve 22 Adım Adım İspat / Çözüm**: Model 1–2–3 SEKK türetimleri, $\sum\hat{u}_i=0$ (FOC + indirgemeli), çoklu normal denklemler, $\text{Var}(X)=E(X^2)-\mu_X^2$ ve $\text{Var}(aX)=a^2\text{Var}(X)$, eşanlılık içselliği, 4 sapmasızlık ispatı, $\text{Var}(\hat{\beta}_2)$, $TKT=AKT+KKT$, 4 fonksiyon kalıbı eğim/esneklik türetimleri, $\text{se}(\hat{\beta}_2\pm\hat{\beta}_3)$, $KKT\to R^2$ $F$-testi geçişi, kukla parametre ilişkisi & tuzağı ve OVB ispatlarının tamamı adım adım yer alır.
+- **Sık Yapılan Hatalar ve Notasyon Uyarıları**: Sınavlarda en çok puan kaybettiren noktalar ($n-k$ vs $n-k-1$, `se` vs `sd`, $H_1: H_0 \text{ doğru değil}$, $+2\text{Cov}$ vs $-2\text{Cov}$, kukla tuzağı ve OVB koşulları) her bölümde doğrudan vurgulanır.
 - **Parametrik Sayısal Alıştırmalar**: Türkçe virgül/nokta toleranslı kontrol, adım adım çözüm ve **"Yeni sayılarla dene"** ile sınırsız yeni soru üretimi.
 - **Kavram Baloncukları, Sözlük ve Yazdırılabilir Formül Haritası**: Metin içi tıklanabilir tanımlar, 38 terimlik Sözlük + 25 notasyon tablosu (`#sozluk`) ve tek sayfalık yazdırılabilir Formül & Sınama Haritası (`#formul`).
 - **Anlık Arama (`/` veya `Ctrl+K`), Aydınlık/Karanlık Tema ve İlerleme Yedekleme**: Çözülen sorular `localStorage` üzerinde saklanır; JSON olarak dışa/içe aktarılabilir.

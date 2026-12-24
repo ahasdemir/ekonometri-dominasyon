@@ -256,14 +256,14 @@
 
   /* 2. SEKK (OLS) Kalıntı Kareleri Oyun Alanı (Bölüm 02) */
   SIMS['sim-ols'] = function (kap) {
-    // Defterdeki gerçek 5 gözlemli tablo: (3,7), (2,5), (6,11), (4,5), (8,13)
+    // 5 örnek gözlem: (3,7), (2,5), (6,11), (4,5), (8,13)
     var pts = [{ x: 2, y: 5 }, { x: 3, y: 7 }, { x: 4, y: 5 }, { x: 6, y: 11 }, { x: 8, y: 13 }];
     var opt = olsFit(pts);
     var durum = { b1: 3.5, b2: 0.9, kareGoster: true };
 
     kap.innerHTML =
       '<div class="sim-ust"><h3 class="sim-baslik">SEKK Oyun Alanı: Kalıntı Karelerini En Küçük Yapın</h3><span class="sim-etiket">Simülasyon</span></div>' +
-      '<p class="gorev"><strong>Deneyin:</strong> Grafikte ders defterindeki 5 gözlem $(2,5), (3,7), (4,5), (6,11), (8,13)$ yer alır. Sabit ($b_1$) ve eğim ($b_2$) kaydırıcılarını oynatarak kırmızı karelerin toplam alanını ($KKT = \\sum \\hat{u}_i^2$) küçültmeye çalışın; ardından <em>SEKK en iyisine kilitle</em> düğmesiyle karşılaştırın.</p>' +
+      '<p class="gorev"><strong>Deneyin:</strong> Grafikte 5 örnek gözlem $(2,5), (3,7), (4,5), (6,11), (8,13)$ yer alır. Sabit ($b_1$) ve eğim ($b_2$) kaydırıcılarını oynatarak kırmızı karelerin toplam alanını ($KKT = \\sum \\hat{u}_i^2$) küçültmeye çalışın; ardından <em>SEKK en iyisine kilitle</em> düğmesiyle karşılaştırın.</p>' +
       '<div class="kaydiricilar">' +
         '<div class="kay-satir"><div class="kay-ust"><label for="s2-b1">Sabit terim ($b_1$)</label><span class="kay-deger" id="s2-b1v">3,50</span></div><input id="s2-b1" type="range" min="-2" max="8" step="0.05" value="3.5"></div>' +
         '<div class="kay-satir"><div class="kay-ust"><label for="s2-b2">Eğim ($b_2$)</label><span class="kay-deger" id="s2-b2v">0,90</span></div><input id="s2-b2" type="range" min="0" max="2.5" step="0.02" value="0.9"></div>' +
@@ -689,7 +689,7 @@
 
     kap.innerHTML =
       '<div class="sim-ust"><h3 class="sim-baslik">İnteraktif $t$ Testi ve Güven Aralığı Laboratuvarı</h3><span class="sim-etiket">Simülasyon</span></div>' +
-      '<p class="gorev"><strong>Deneyin:</strong> Dersteki hazır örneklerden (s. 35–37 Model 1) birini seçin veya $\\hat{\\beta}_j$, hipotez değeri $a$, $\\text{se}(\\hat{\\beta}_j)$ ve $\\alpha$ değerlerini değiştirip $t_{\\text{hes}}$\'in ret bölgesine düşüp düşmediğini görün.</p>' +
+      '<p class="gorev"><strong>Deneyin:</strong> Hazır örneklerden (Model 1, $n=1200$) birini seçin veya $\\hat{\\beta}_j$, hipotez değeri $a$, $\\text{se}(\\hat{\\beta}_j)$ ve $\\alpha$ değerlerini değiştirip $t_{\\text{hes}}$\'in ret bölgesine düşüp düşmediğini görün.</p>' +
       '<div class="secim-dugmeler" id="s6-pre">' +
         '<button type="button" class="secim-btn" data-p="deneyim">Deneyim (β₃=0)</button>' +
         '<button type="button" class="secim-btn" data-p="egitim010">Eğitim (β₂=0,10)</button>' +
@@ -830,7 +830,7 @@
 
     kap.innerHTML =
       '<div class="sim-ust"><h3 class="sim-baslik">İnteraktif $F$ Testi: Kısıtlı–Kısıtlanmamış ve Bütünsel Anlamlılık</h3><span class="sim-etiket">Simülasyon</span></div>' +
-      '<p class="gorev"><strong>Deneyin:</strong> Dersteki hazır örneklerden (s. 38 Model 1–2 veya 2020–21 Final 1. Soru) birini seçin ya da $R^2_{UR}, R^2_R, q, n, k$ değerlerini değiştirerek sağa çarpık $F$ dağılımındaki karar eşiklerini gözlemleyin.</p>' +
+      '<p class="gorev"><strong>Deneyin:</strong> Hazır örneklerden (Model 1–2 karşılaştırması veya 2020–21 Final 1. Soru) birini seçin ya da $R^2_{UR}, R^2_R, q, n, k$ değerlerini değiştirerek sağa çarpık $F$ dağılımındaki karar eşiklerini gözlemleyin.</p>' +
       '<div class="secim-dugmeler" id="s7-pre">' +
         '<button type="button" class="secim-btn" data-p="m1m2">Model 1 vs 2 (s.38)</button>' +
         '<button type="button" class="secim-btn" data-p="butunsel">Bütünsel (s.38)</button>' +
@@ -945,8 +945,8 @@
       '<div class="sim-ust"><h3 class="sim-baslik">Kukla Değişken, Referans Grup ve Tuzak Simülatörü</h3><span class="sim-etiket">Simülasyon</span></div>' +
       '<p class="gorev"><strong>Deneyin:</strong> Referans grubu değiştirin ya da <em>Sabit Terimsiz</em> modele geçin. Katsayıların ($\\beta_1, \\beta_2, \\beta_3$) değiştiğini ama her grubun tahmin edilen ortalamasının <strong>birebir aynı kaldığını</strong> görün. <em>Yasak Model</em> seçeneği kukla değişken tuzağını gösterir.</p>' +
       '<div class="secim-dugmeler" id="s8-sen">' +
-        '<button type="button" class="secim-btn" data-s="sehir" aria-pressed="true">Örnek 1: 3 Şehir (s. 45–47)</button>' +
-        '<button type="button" class="secim-btn" data-s="ai" aria-pressed="false">Örnek 2: Claude / ChatGPT / Gemini (s. 48)</button>' +
+        '<button type="button" class="secim-btn" data-s="sehir" aria-pressed="true">Örnek 1: 3 Şehir (Ankara, İstanbul, İzmir)</button>' +
+        '<button type="button" class="secim-btn" data-s="ai" aria-pressed="false">Örnek 2: Claude / ChatGPT / Gemini</button>' +
       '</div>' +
       '<div class="secim-dugmeler" id="s8-bicim">' +
         '<button type="button" class="secim-btn" data-b="sabitli" aria-pressed="true">Sabit terimli (2 kukla)</button>' +
