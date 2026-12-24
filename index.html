@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E8EFE6">
+<title>EKO 303 — Ekonometriye Giriş I</title>
+<meta name="description" content="Hacettepe EKO 303 Ekonometriye Giriş I için etkileşimli çalışma sayfası: özetler, adım adım ispatlar, canlı simülasyonlar, sayısal alıştırmalar ve çıkmış sınav soruları.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script src="assets/tema.js"></script>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+
+<div class="kabuk">
+  <aside class="yan" id="yan-menu" aria-label="Bölüm gezinmesi">
+    <div class="yan-ust">
+      <a class="yan-marka" href="#ana">
+        <span class="yan-kod">EKO 303</span>
+        <span class="yan-ad">Ekonometriye Giriş I</span>
+      </a>
+      <button type="button" class="yan-kapat" id="yan-kapat" aria-label="Menüyü kapat">×</button>
+    </div>
+
+    <div class="yan-araclar">
+      <button type="button" class="yan-ara-dugme" id="ara-ac">
+        <span>Ara…</span>
+        <kbd>/</kbd>
+      </button>
+    </div>
+
+    <nav class="yan-nav" aria-label="Bölümler">
+      <div class="yan-grup-ad">Bölümler</div>
+      <ol class="yan-liste" id="yan-bolumler"></ol>
+
+      <div class="yan-grup-ad yan-grup-ek">Başvuru &amp; Sınav</div>
+      <ul class="yan-liste yan-ek-liste">
+        <li><a href="#formul" data-rota="formul"><span class="yan-sira">∑</span><span class="yan-metin">Formül ve Sınama Haritası</span></a></li>
+        <li><a href="#sozluk" data-rota="sozluk"><span class="yan-sira">A–Z</span><span class="yan-metin">Sözlük ve Notasyon</span></a></li>
+        <li><a href="#bolum/10" data-rota="bolum/10"><span class="yan-sira">★</span><span class="yan-metin">Vize &amp; Final Sınav Atölyesi</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="yan-alt">
+      <div class="yan-ilerleme" id="yan-ilerleme"></div>
+      <div class="yan-anahtarlar">
+        <button type="button" class="anahtar" id="tema-anahtar" role="switch" aria-checked="false">
+          <span class="anahtar-ray" aria-hidden="true"></span>
+          <span class="anahtar-ad">Karanlık tema</span>
+        </button>
+      </div>
+      <div class="yan-kayit">
+        <button type="button" class="ikincil yan-kayit-dugme" id="ilerleme-indir">Yedekle</button>
+        <button type="button" class="ikincil yan-kayit-dugme" id="ilerleme-yukle">Yükle</button>
+        <button type="button" class="ikincil yan-kayit-dugme" id="ilerleme-sifirla">Sıfırla</button>
+        <input type="file" id="ilerleme-dosya" accept="application/json" hidden>
+      </div>
+    </div>
+  </aside>
+
+  <div class="yan-perde" id="yan-perde" hidden></div>
+
+  <div class="govde">
+    <header class="ust-serit" id="ust-serit">
+      <div class="ust-ic">
+        <button type="button" class="menu-dugme" id="menu-ac" aria-label="Menüyü aç" aria-controls="yan-menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Menü</span>
+        </button>
+        <a class="serit-marka" href="#ana">EKO 303 · Ekonometri I</a>
+        <div class="ust-sag">
+          <button type="button" class="ikincil ust-ara-btn" id="ust-ara-ac" aria-label="Arama">Ara</button>
+        </div>
+      </div>
+      <div class="konum-cubugu" id="konum-cubugu" hidden>
+        <div class="konum-ic" id="konum-ic"></div>
+      </div>
+    </header>
+
+    <main id="icerik" tabindex="-1"></main>
+
+    <footer class="site">
+      <div class="ic">
+        <p class="alt-not">Hacettepe Üniversitesi İktisat Bölümü <strong>EKO 303 Ekonometriye Giriş I</strong> ders notları, Gujarati &amp; Porter (<em>Temel Ekonometri</em>) ve geçmiş sınav kaynaklarından derlenmiştir.</p>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<dialog class="ara-panel" id="ara-panel" aria-label="İçerikte ara">
+  <div class="ara-ic">
+    <div class="ara-ust">
+      <input type="text" class="ara-kutu" id="ara-kutu" placeholder="Kavram, formül, test, bölüm veya soru ara… (örn. BLUE, OVB, F testi, kukla)" autocomplete="off">
+      <button type="button" class="ikincil" id="ara-kapat">Kapat</button>
+    </div>
+    <p class="ara-durum" id="ara-durum" aria-live="polite"></p>
+    <div class="ara-liste" id="ara-liste" role="listbox"></div>
+  </div>
+</dialog>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/katex/auto-render.min.js"></script>
+<script src="data/genel.js"></script>
+<script src="data/bolum-01-03.js"></script>
+<script src="data/bolum-04-06.js"></script>
+<script src="data/bolum-07-10.js"></script>
+<script src="assets/sims.js"></script>
+<script src="assets/core.js"></script>
+</body>
+</html>
