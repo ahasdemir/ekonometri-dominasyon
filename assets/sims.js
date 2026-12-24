@@ -191,7 +191,7 @@
     var trueB1 = 10, trueB2 = 0.75;
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">ARF ile ÖRF: Örneklem Değişince Regresyon Doğrusu Nasıl Oynar?</h3><span class="sim-etiket">Simülasyon</span></div>' +
+      '<h3 class="sim-baslik">Örneklem değişince regresyon doğrusu nasıl oynar?</h3>' +
       '<p class="gorev"><strong>Deneyin:</strong> Gerçek anakütle doğrusu (ARF, mavi kesikli) $E(Y\\mid X) = 10 + 0{,}75X$ sabit durur. <em>Yeni örneklem çek</em> düğmesine birkaç kez basın; sonra $\\sigma$ (hata yayılımı) ve $n$ (gözlem sayısı) kaydırıcılarıyla ÖRF\'nin ARF\'ye ne kadar yaklaştığını gözlemleyin.</p>' +
       '<div class="kaydiricilar">' +
         '<div class="kay-satir"><div class="kay-ust"><label for="s1-n">Örneklem büyüklüğü ($n$)</label><span class="kay-deger" id="s1-nv">24</span></div><input id="s1-n" type="range" min="8" max="60" step="2" value="24"></div>' +
@@ -262,7 +262,7 @@
     var durum = { b1: 3.5, b2: 0.9, kareGoster: true };
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">SEKK Oyun Alanı: Kalıntı Karelerini En Küçük Yapın</h3><span class="sim-etiket">Simülasyon</span></div>' +
+      '<h3 class="sim-baslik">Kalıntı karelerini en küçük yapın</h3>' +
       '<p class="gorev"><strong>Deneyin:</strong> Grafikte 5 örnek gözlem $(2,5), (3,7), (4,5), (6,11), (8,13)$ yer alır. Sabit ($b_1$) ve eğim ($b_2$) kaydırıcılarını oynatarak kırmızı karelerin toplam alanını ($KKT = \\sum \\hat{u}_i^2$) küçültmeye çalışın; ardından <em>SEKK en iyisine kilitle</em> düğmesiyle karşılaştırın.</p>' +
       '<div class="kaydiricilar">' +
         '<div class="kay-satir"><div class="kay-ust"><label for="s2-b1">Sabit terim ($b_1$)</label><span class="kay-deger" id="s2-b1v">3,50</span></div><input id="s2-b1" type="range" min="-2" max="8" step="0.05" value="3.5"></div>' +
@@ -381,7 +381,7 @@
     };
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">KDRM Varsayım Laboratuvarı: Hangi İhlal Neyi Bozar?</h3><span class="sim-etiket">Simülasyon</span></div>' +
+      '<h3 class="sim-baslik">Varsayım ihlali tahmin ediciyi nasıl etkiler?</h3>' +
       '<p class="gorev"><strong>Deneyin:</strong> Aşağıdaki 4 senaryo arasında geçiş yapın. Sol grafikte veri bulutu ve tahmin doğrusunu, sağ grafikte ise $\\hat{\\beta}_2$ tahmincisinin örnekleme dağılımının gerçek $\\beta_2 = 1{,}0$ değerine göre konumunu ve genişliğini inceleyin.</p>' +
       '<div class="secim-dugmeler" id="s3-btns">' +
         '<button type="button" class="secim-btn" data-k="ideal" aria-pressed="true">1. Sağlıklı (BLUE)</button>' +
@@ -474,7 +474,7 @@
     var TKT = 1000;
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">Varyansın Belirleyicileri ve $R^2$ ile $\\bar{R}^2$ Yarışı</h3><span class="sim-etiket">Simülasyon</span></div>' +
+      '<h3 class="sim-baslik">Varyansın belirleyicileri ve $R^2$ ile $\\bar{R}^2$</h3>' +
       '<p class="gorev"><strong>Deneyin:</strong> Üstteki 2 kaydırıcıyla $\\text{Var}(\\hat{\\beta}_2) = \\sigma^2 / \\sum(X_i - \\bar{X})^2$ dağılımının nasıl daralıp genişlediğini izleyin. Sonra alttaki <em>katsayı sayısı ($k$)</em> kaydırıcısını artırırken $KKT$\'yi neredeyse sabit bırakın: $R^2$ yükselirken <strong>düzeltilmiş $\\bar{R}^2$\'nin düştüğünü</strong> görün!</p>' +
       '<div class="kaydiricilar">' +
         '<div class="kay-satir"><div class="kay-ust"><label for="s4-sig">Hata standart sapması ($\\sigma$)</label><span class="kay-deger" id="s4-sigv">4,0</span></div><input id="s4-sig" type="range" min="1" max="10" step="0.5" value="4"></div>' +
@@ -565,7 +565,7 @@
     var d = { b1: 2, b2: 0.6, b3: -0.05, x0: 4 };
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">Fonksiyon Kalıpları ve Polinom Eğri Keşifçisi</h3><span class="sim-etiket">Simülasyon</span></div>' +
+      '<h3 class="sim-baslik">Fonksiyon kalıplarında eğim ve esneklik</h3>' +
       '<p class="gorev"><strong>Deneyin:</strong> 5 farklı model kalıbı arasında geçiş yapın. İnceleme noktası $X_0$\'ı kaydırdığınızda <strong>eğimin ($dY/dX$)</strong> ve <strong>esnekliğin ($\\varepsilon_{YX}$)</strong> hangi modellerde sabit kaldığını, hangilerinde $X$\'e bağlı değiştiğini görün.</p>' +
       '<div class="secim-dugmeler" id="s5-btns">' +
         '<button type="button" class="secim-btn" data-t="linlin" aria-pressed="true">Lin–Lin</button>' +
@@ -688,7 +688,7 @@
     };
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">İnteraktif $t$ Testi ve Güven Aralığı Laboratuvarı</h3><span class="sim-etiket">Simülasyon</span></div>' +
+      '<h3 class="sim-baslik">$t$ testi ve güven aralığı</h3>' +
       '<p class="gorev"><strong>Deneyin:</strong> Hazır örneklerden (Model 1, $n=1200$) birini seçin veya $\\hat{\\beta}_j$, hipotez değeri $a$, $\\text{se}(\\hat{\\beta}_j)$ ve $\\alpha$ değerlerini değiştirip $t_{\\text{hes}}$\'in ret bölgesine düşüp düşmediğini görün.</p>' +
       '<div class="secim-dugmeler" id="s6-pre">' +
         '<button type="button" class="secim-btn" data-p="deneyim">Deneyim (β₃=0)</button>' +
@@ -829,7 +829,7 @@
     };
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">İnteraktif $F$ Testi: Kısıtlı–Kısıtlanmamış ve Bütünsel Anlamlılık</h3><span class="sim-etiket">Simülasyon</span></div>' +
+      '<h3 class="sim-baslik">Kısıtlı ve kısıtlanmamış modellerle $F$ testi</h3>' +
       '<p class="gorev"><strong>Deneyin:</strong> Hazır örneklerden (Model 1–2 karşılaştırması veya 2020–21 Final 1. Soru) birini seçin ya da $R^2_{UR}, R^2_R, q, n, k$ değerlerini değiştirerek sağa çarpık $F$ dağılımındaki karar eşiklerini gözlemleyin.</p>' +
       '<div class="secim-dugmeler" id="s7-pre">' +
         '<button type="button" class="secim-btn" data-p="m1m2">Model 1 vs 2</button>' +
@@ -942,8 +942,8 @@
     };
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">Kukla Değişken, Referans Grup ve Tuzak Simülatörü</h3><span class="sim-etiket">Simülasyon</span></div>' +
-      '<p class="gorev"><strong>Deneyin:</strong> Referans grubu değiştirin ya da <em>Sabit Terimsiz</em> modele geçin. Katsayıların ($\\beta_1, \\beta_2, \\beta_3$) değiştiğini ama her grubun tahmin edilen ortalamasının <strong>birebir aynı kaldığını</strong> görün. <em>Yasak Model</em> seçeneği kukla değişken tuzağını gösterir.</p>' +
+      '<h3 class="sim-baslik">Referans grup, sabit terimsiz model ve kukla tuzağı</h3>' +
+      '<p class="gorev"><strong>Deneyin:</strong> Referans grubu değiştirin ya da <em>Sabit Terimsiz</em> modele geçin. Katsayıların ($\\beta_1, \\beta_2, \\beta_3$) değiştiğini ama her grubun tahmin edilen ortalamasının <strong>birebir aynı kaldığını</strong> görün. <em>Kukla tuzağı</em> seçeneği tam çoklu doğrusal bağlantıyı gösterir.</p>' +
       '<div class="secim-dugmeler" id="s8-sen">' +
         '<button type="button" class="secim-btn" data-s="sehir" aria-pressed="true">Örnek 1: 3 Şehir (Ankara, İstanbul, İzmir)</button>' +
         '<button type="button" class="secim-btn" data-s="ai" aria-pressed="false">Örnek 2: Claude / ChatGPT / Gemini</button>' +
@@ -951,7 +951,7 @@
       '<div class="secim-dugmeler" id="s8-bicim">' +
         '<button type="button" class="secim-btn" data-b="sabitli" aria-pressed="true">Sabit terimli (2 kukla)</button>' +
         '<button type="button" class="secim-btn" data-b="sabitsiz" aria-pressed="false">Sabit terimsiz (3 kukla)</button>' +
-        '<button type="button" class="secim-btn" data-b="yasak" aria-pressed="false">Yasak model (Tuzak!)</button>' +
+        '<button type="button" class="secim-btn" data-b="yasak" aria-pressed="false">Kukla tuzağı (tüm kategoriler + sabit)</button>' +
       '</div>' +
       '<div class="secim-dugmeler" id="s8-ref-kap"></div>' +
       '<div class="kaydiricilar" id="s8-sl"></div>' +
@@ -1069,8 +1069,8 @@
     var d = { b2: 1.5, b3: 1.8, rho: 0.65 };
 
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">Dışlanmış Değişken Sapması (OVB) Simülatörü</h3><span class="sim-etiket">Simülasyon</span></div>' +
-      '<p class="gorev"><strong>Deneyin:</strong> Gerçek model $\\text{Ücret} = 10 + \\beta_2 \\text{Eğitim} + \\beta_3 \\text{Yetenek} + u$ olsun. <em>Yetenek ($X_3$)</em> dışlandığında tahmin edilen kırmızı doğrunun gerçek mavi eğimden nasıl saptığını izleyin. $\\beta_3 = 0$ veya $\\text{Corr}(X_2, X_3) = 0$ yaparsanız sapmanın sıfırlandığını görün!</p>' +
+      '<h3 class="sim-baslik">Dışlanmış değişken eğimi nasıl saptırır?</h3>' +
+      '<p class="gorev"><strong>Deneyin:</strong> Gerçek model $\\text{Ücret} = 10 + \\beta_2 \\text{Eğitim} + \\beta_3 \\text{Yetenek} + u$ olsun. <em>Yetenek ($X_3$)</em> dışlandığında tahmin edilen kırmızı doğrunun gerçek mavi eğimden nasıl saptığını izleyin. $\\beta_3 = 0$ veya $\\text{Corr}(X_2, X_3) = 0$ yaparsanız sapmanın sıfırlandığını görün.</p>' +
       '<div class="kaydiricilar">' +
         '<div class="kay-satir"><div class="kay-ust"><label for="s9-b2">Gerçek eğitim etkisi ($\\beta_2$)</label><span class="kay-deger" id="s9-b2v">1,50</span></div><input id="s9-b2" type="range" min="0.5" max="3" step="0.1" value="1.5"></div>' +
         '<div class="kay-satir"><div class="kay-ust"><label for="s9-b3">Dışlanan yetenek etkisi ($\\beta_3$)</label><span class="kay-deger" id="s9-b3v">+1,80</span></div><input id="s9-b3" type="range" min="-2.5" max="2.5" step="0.1" value="1.8"></div>' +
@@ -1194,8 +1194,8 @@
 
     var secili = 'tekil';
     kap.innerHTML =
-      '<div class="sim-ust"><h3 class="sim-baslik">Sınav Sınama Karar Ağacı: $t$ mi, $F$ mi?</h3><span class="sim-etiket">Karar Aracı</span></div>' +
-      '<p class="gorev">Sınav sorusunda neyi sınamanız isteniyor? Aşağıdan seçin; kurulacak hipotez, doğru test, formül ve kritik dikkat notu anında çıksın:</p>' +
+      '<h3 class="sim-baslik">Hangi sınama seçilmeli: $t$ mi, $F$ mi?</h3>' +
+      '<p class="gorev">Sınanacak ifadeyi aşağıdan seçin; ilgili hipotez, test istatistiği ve serbestlik derecesi aşağıda görünür.</p>' +
       '<div class="secim-dugmeler" id="s10-btns">' +
         SECENEKLER.map(function (o, i) {
           return '<button type="button" class="secim-btn" data-id="' + o.id + '" aria-pressed="' + (i === 0) + '">' + o.ad + '</button>';
