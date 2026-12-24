@@ -422,7 +422,7 @@
         '<h2>Hızlı Başvuru ve Sınav Araçları</h2>' +
         '<ul class="hafta-listesi">' +
           '<li><a href="#formul"><span class="hafta-sira">∑</span><span class="hafta-govde"><span class="hafta-baslik">Formül ve Sınama Haritası</span><span class="hafta-soru">4 temel fonksiyon kalıbı matrisi, KDRM 7 varsayımı, t ve F testleri özet tablosu ve OVB işaret matrisi — tek sayfada yazdırılabilir.</span></span></a></li>' +
-          '<li><a href="#sozluk"><span class="hafta-sira">A–Z</span><span class="hafta-govde"><span class="hafta-baslik">Sözlük ve Matematiksel Notasyon</span><span class="hafta-soru">38 temel ekonometri kavramı ve 25 simge/notasyon açıklaması — anlık filtrelemeyle.</span></span></a></li>' +
+          '<li><a href="#sozluk"><span class="hafta-sira">A–Z</span><span class="hafta-govde"><span class="hafta-baslik">Sözlük ve Matematiksel Notasyon</span><span class="hafta-soru">' + SITE.GENEL.kavramlar.length + ' temel ekonometri kavramı ve ' + SITE.GENEL.notasyon.length + ' simge/notasyon açıklaması — anlık filtrelemeyle.</span></span></a></li>' +
         '</ul>' +
       '</section>';
 
@@ -647,9 +647,10 @@
       '<p class="giris">EKO 303 vize ve final sınavları için en kritik formüller, hipotez testi karşılaştırması, 4 fonksiyon kalıbı matrisi ve dışlanmış değişken sapması işaret tablosu.</p>' +
 
       '<section class="bolum" style="padding-top:16px"><h2>1. SEKK, Varyans ve Uyum İyiliği ($R^2$)</h2>' +
-        '<div class="formul-kutu">$$\\hat{\\beta}_2 = \\frac{\\sum (X_i - \\bar{X})(Y_i - \\bar{Y})}{\\sum (X_i - \\bar{X})^2}, \\quad \\hat{\\beta}_1 = \\bar{Y} - \\hat{\\beta}_2 \\bar{X}, \\quad \\text{Sabitsiz Model: } \\hat{\\beta}_1 = \\frac{\\sum X_i Y_i}{\\sum X_i^2}$$' +
-        '$$\\hat{\\sigma}^2 = \\frac{\\sum \\hat{u}_i^2}{n - k}, \\qquad \\widehat{\\text{Var}}(\\hat{\\beta}_2) = \\frac{\\hat{\\sigma}^2}{\\sum (X_i - \\bar{X})^2}, \\qquad \\text{se}(\\hat{\\beta}_2) = \\sqrt{\\widehat{\\text{Var}}(\\hat{\\beta}_2)}$$' +
-        '$$TKT = AKT + KKT, \\qquad R^2 = \\frac{AKT}{TKT} = 1 - \\frac{KKT}{TKT}, \\qquad \\bar{R}^2 = 1 - (1 - R^2)\\frac{n - 1}{n - k}$$</div>' +
+        '<div class="formul-kutu">$$\\hat{\\beta}_2 = \\frac{\\sum x_i y_i}{\\sum x_i^2} = \\frac{n\\sum X_i Y_i - (\\sum X_i)(\\sum Y_i)}{n\\sum X_i^2 - (\\sum X_i)^2}, \\quad \\hat{\\beta}_1 = \\bar{Y} - \\hat{\\beta}_2 \\bar{X}, \\quad \\text{Sabitsiz: } \\hat{\\beta}_1 = \\frac{\\sum X_i Y_i}{\\sum X_i^2}$$' +
+        '$$\\hat{\\sigma}^2 = \\frac{KKT}{n - k}, \\quad \\widehat{\\text{Var}}(\\hat{\\beta}_2) = \\frac{\\hat{\\sigma}^2}{\\sum x_i^2}, \\quad \\widehat{\\text{Var}}(\\hat{\\beta}_1) = \\frac{\\sum X_i^2}{n\\sum x_i^2}\\hat{\\sigma}^2, \\quad \\text{Cov}(\\hat{\\beta}_1,\\hat{\\beta}_2) = -\\bar{X}\\,\\text{Var}(\\hat{\\beta}_2)$$' +
+        '$$TKT = AKT + KKT, \\qquad R^2 = 1 - \\frac{KKT}{TKT}, \\qquad \\bar{R}^2 = 1 - (1 - R^2)\\frac{n - 1}{n - k}, \\qquad r = \\pm\\sqrt{r^2}$$' +
+        '$$\\text{Ölçek } (Y^*=w_1 Y,\\; X^*=w_2 X): \\quad \\hat{\\alpha}_1 = w_1\\hat{\\beta}_1, \\quad \\hat{\\alpha}_2 = \\frac{w_1}{w_2}\\hat{\\beta}_2, \\quad t^* = t, \\quad R^{2*} = R^2$$</div>' +
       '</section>' +
 
       '<section class="bolum"><h2>2. Dört Temel Fonksiyon Kalıbı</h2>' +
@@ -658,6 +659,7 @@
         '<tr><td><strong>Log–Lin</strong></td><td>$\\ln Y = \\beta_1 + \\beta_2 X$</td><td>$\\beta_2 Y$</td><td>$X\\,+1$ birim $\\to Y\\;+\\%(100\\beta_2)$</td><td>$\\beta_2 X$</td></tr>' +
         '<tr><td><strong>Lin–Log</strong></td><td>$Y = \\beta_1 + \\beta_2 \\ln X$</td><td>$\\beta_2 / X$</td><td>$X\\,+\\%1 \\to Y\\;+(\\beta_2/100)$ birim</td><td>$\\beta_2 / Y$</td></tr>' +
         '<tr><td><strong>Log–Log</strong></td><td>$\\ln Y = \\beta_1 + \\beta_2 \\ln X$</td><td>$\\beta_2 (Y/X)$</td><td>$X\\,+\\%1 \\to Y\\;+\\%\\beta_2$</td><td>$\\beta_2$ (sabit)</td></tr>' +
+        '<tr><td><strong>Ters (1/X)</strong></td><td>$Y = \\beta_1 + \\beta_2 (1/X)$</td><td>$-\\beta_2 / X^2$</td><td>$X \\to \\infty \\implies Y \\to \\beta_1$</td><td>$-\\beta_2 / (XY)$</td></tr>' +
         '</tbody></table></div>' +
       '</section>' +
 
@@ -672,7 +674,7 @@
       '</section>' +
 
       '<section class="bolum"><h2>4. Kukla Değişken ve Dışlanmış Değişken Sapması (OVB)</h2>' +
-        '<div class="formul-kutu">$$\\text{Kukla Kuralı: Sabit terimli } \\implies (m - 1) \\text{ kukla}, \\qquad \\text{Sabit terimsiz } \\implies m \\text{ kukla}$$' +
+        '<div class="formul-kutu">$$\\text{Kukla Kuralı: Sabit terimli } \\implies (m - 1) \\text{ kukla}, \\quad \\text{Sabit terimsiz } \\implies m \\text{ kukla}, \\quad \\text{Eğim Kuklası: } Y_i = \\beta_1 + \\beta_2 X_i + \\beta_3 D_i + \\beta_4(D_i X_i) + u_i$$' +
         '$$E(\\hat{\\beta}_2) = \\beta_2 + \\beta_3 \\cdot \\frac{\\text{Cov}(X_2, X_3)}{\\text{Var}(X_2)} \\quad \\Longrightarrow \\quad \\begin{cases} \\text{Aynı işaret} \\implies \\text{Pozitif Sapma (+)} \\\\ \\text{Zıt işaret} \\implies \\text{Negatif Sapma (−)} \\\\ \\beta_3=0 \\text{ veya Cov}=0 \\implies \\text{Sapmasız (0)} \\end{cases}$$</div>' +
       '</section>';
 

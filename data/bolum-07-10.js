@@ -134,12 +134,13 @@
     baslik: 'Kukla (Gölge) Değişkenli Modeller ve Kukla Değişken Tuzağı',
     kisaAd: 'Kukla Değişkenler ve Tuzak',
     soru: 'Cinsiyet, şehir veya yapay zekâ aracı tercihi gibi sayısal olmayan kategorik özellikleri regresyona nasıl katarız ve neden tüm kategorileri sabit terimle birlikte ekleyemeyiz?',
-    etiketler: ['Referans Grup', 'Kukla Tuzağı İspatı', '3 Şehir & AI Örneği', 'Simülasyon'],
+    etiketler: ['Referans Grup', 'Kukla Tuzağı İspatı', 'Eğim Kuklası (D·X)', '3 Şehir & AI Örneği', 'Simülasyon'],
     beceriler: [
       'iki değerli ($D_i \\in \\{0,1\\}$) ve $m$ kategorili kukla değişken modellerini kurmak ve referans grubu seçmek',
       'kukla değişken tuzağının neden tam çoklu doğrusal bağlantı ($D_1 + \\dots + D_m = 1$) yarattığını cebirsel olarak göstermek',
       'sabit terimli ($m-1$ kukla) ve sabit terimsiz ($m$ kukla) modeller arasındaki parametre ilişkilerini ($\\beta_1 = \\alpha_1,\\; \\beta_2 = \\alpha_2 - \\alpha_1$) ispatlamak',
-      'kukla değişkenli modellerde ikili fark ($t$ testi) ve toplam kategori etkisi ($F$ testi) hipotezlerini kurmak'
+      'kukla değişkenli modellerde ikili fark ($t$ testi) ve toplam kategori etkisi ($F$ testi) hipotezlerini kurmak',
+      'kesişim kuklası ($D_i$) ile etkileşim / eğim kuklasını ($D_i X_i$) ayırt etmek ve gruplar arası eğim farkını sınamak'
     ],
     sikHata: {
       baslik: '$m$ kategorili bir nitel değişken için sabit terimli modele $m$ tane kukla koymak',
@@ -190,6 +191,26 @@
           }
         ],
         simulasyon: 'sim-kukla'
+      },
+      {
+        baslik: 'Etkileşim (Eğim Kuklası) Değişkenleri ($D_i X_i$): Gruplar Arası Eğim Farkı',
+        icerik:
+          '<p>Şimdiye dek incelediğimiz kukla değişkenler yalnızca <strong>sabit terimi (kesişimi)</strong> kaydırarak gruplar için <em>paralel doğrular</em> çizdi. Peki ya bir açıklayıcı değişkenin <strong>eğimi</strong> de gruplara göre değişiyorsa? Örneğin <em>“1 yıl ek eğitimin ücrete katkısı kadınlarda ve erkeklerde farklı mı?”</em> sorusunu yanıtlamak için kukla değişkenle nicel değişkenin çarpımı olan bir <strong><span class="k-ref" data-k="eğim kuklası">etkileşim (eğim kuklası) terimi</span> ($D_i X_i$)</strong> modele eklenir:</p>' +
+          '<div class="formul-kutu"><span class="formul-etiket">Kesişim + Eğim Kuklalı Genel Model ($D_i \\in \\{0, 1\\}$)</span>$$Y_i = \\beta_1 + \\beta_2 X_i + \\beta_3 D_i + \\beta_4 (D_i X_i) + u_i$$ $$\\text{Referans Grup } (D_i = 0):\\; E(Y_i \\mid X_i, D_i=0) = \\beta_1 + \\beta_2 X_i$$ $$\\text{Diğer Grup } (D_i = 1):\\; E(Y_i \\mid X_i, D_i=1) = (\\beta_1 + \\beta_3) + (\\beta_2 + \\beta_4) X_i$$</div>' +
+          '<ul>' +
+            '<li><strong>$\\beta_3$ (Kesişim / sabit farkı):</strong> $X = 0$ iken iki grup arasındaki dikey başlangıç farkıdır.</li>' +
+            '<li><strong>$\\beta_4$ (Eğim farkı / etkileşim katsayısı):</strong> $X$ 1 birim arttığında $D=1$ grubunun $Y$’sindeki artışın, referans grup ($D=0$) artışından ne kadar farklı olduğunu ölçer!</li>' +
+            '<li><strong>Hipotez testleri:</strong> İki grubun eğimleri eşit mi? $\\implies H_0: \\beta_4 = 0$ (<strong>$t$ testi</strong>). İki grubun regresyon doğruları hem sabit hem eğim açısından tamamen özdeş mi? $\\implies H_0: \\beta_3 = \\beta_4 = 0$ (<strong>$F$ testi</strong>, $q=2$).</li>' +
+          '</ul>',
+        kutular: [
+          {
+            tip: 'cozum',
+            baslik: 'Sayısal Örnek: Eğitim Getirisi Kadın ve Erkeklerde Farklı mı?',
+            metin: '<p>$\\widehat{\\text{Ücret}}_i = 12 + 2{,}0\\,\\text{Eğitim}_i - 3{,}0\\,D_{\\text{Kadın},i} + 0{,}5\\,(D_{\\text{Kadın},i} \\cdot \\text{Eğitim}_i)$ (bin TL):</p>' +
+              '<ul><li><strong>Erkekler ($D=0$):</strong> $\\widehat{\\text{Ücret}} = 12 + 2{,}0\\,\\text{Eğitim}$ (her ek eğitim yılı $+2{,}0$ bin TL).</li>' +
+              '<li><strong>Kadınlar ($D=1$):</strong> $\\widehat{\\text{Ücret}} = (12 - 3{,}0) + (2{,}0 + 0{,}5)\\,\\text{Eğitim} = 9 + 2{,}5\\,\\text{Eğitim}$ (başlangıç ücreti $3$ bin TL düşük ama her ek eğitim yılı $+2{,}5$ bin TL; yani eğitim getirisi erkeklerden $0{,}5$ bin TL daha yüksek!).</li></ul>'
+          }
+        ]
       }
     ],
     alistirmalar: [
